@@ -175,7 +175,7 @@
     window.gtag("js", new Date()); window.gtag("config", c.ga);
   }
   if (c.naver) {
-    var s = document.createElement("script"); s.async = true; s.src = "https://wcs.naver.net/wcslog.js";
+    var s = document.createElement("script"); s.async = true; s.src = "https://wcs.pstatic.net/wcslog.js";
     s.onload = function () { window.wcs_add = window.wcs_add || {}; window.wcs_add.wa = c.naver; if (window.wcs) window.wcs_do(); };
     document.head.appendChild(s);
   }
