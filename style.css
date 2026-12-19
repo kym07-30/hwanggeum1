@@ -909,3 +909,9 @@ h2.rd+.cap{margin-bottom:22px}
 .cv-more{border:1px solid var(--line);background:#fff;display:grid;grid-template-columns:42% 1fr}.cv-more .cv-img{aspect-ratio:auto;min-height:190px}.cv-more h3{font-size:18px;font-weight:800;color:var(--navy);margin:0 0 10px}.cv-more dl{margin:0;padding:10px 0 0;border-top:1px solid var(--line);font-size:13.5px}.cv-more dl div{display:flex;gap:10px;padding:2px 0}.cv-more dt{flex:0 0 62px;color:var(--mute)}.cv-more dd{margin:0;font-weight:700;color:var(--ink)}.cv-more .cv-bd{padding:16px 18px}@media(max-width:760px){.cv-more{grid-template-columns:1fr}.cv-more .cv-img{aspect-ratio:16/9;min-height:0}}
 .cv-tbl td{text-align:center;color:var(--navy)}
 @media(max-width:760px){.cv-sum{grid-template-columns:1fr 1fr}.cv-sum div{padding:14px 12px}.cv-sum div:nth-child(3){border-left:0;padding-left:0}.cv-sum div:nth-child(n+3){border-top:1px solid var(--line)}.cv-sum b{font-size:24px}.cv-grid{grid-template-columns:1fr;gap:18px}.cv-h{font-size:20px}}
+
+/* 표 머리글을 눈에 띄게(26.12.19 대표: 글씨가 너무 작음). 모든 표에 같이 적용 */
+.tbl thead th{font-size:13.5px;font-weight:800;color:var(--navy);background:rgba(24,51,47,.06);border-top:2px solid var(--navy);border-bottom:1px solid var(--navy);padding-top:10px;padding-bottom:10px}
+.dark .tbl thead th{color:rgba(255,255,255,.9);background:rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.55)}
+.cv-tbl thead th:nth-child(n+3),.cv-tbl td:nth-child(n+3){text-align:center;width:7.5%}
+@media (max-width:640px){.tbl thead th{font-size:12.5px}}
