@@ -131,25 +131,37 @@
     if (/[?&]f=sell/.test(location.search)) setForm("sell", true);
   }
 
-  // ── 사업부지 요청서: 적은 내용을 글로 만든다. 저장·전송은 하지 않는다
-  var rq = document.getElementById("rqform");
-  if (rq) {
-    var out = document.getElementById("rqout"), txt = document.getElementById("rqtext"), err = document.getElementById("rqerr"), msg = document.getElementById("rqmsg"), sms = document.getElementById("rqsms");
-    rq.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var lines = ["[사업부지 요청서]"], miss = [], first = null;
-      [].forEach.call(rq.querySelectorAll("[data-k]"), function (b) {
-        var t = b.querySelector("input[type=text],textarea"), v = t ? t.value.trim() : [].map.call(b.querySelectorAll("input:checked"), function (i) { return i.value; }).join(", ");
-        var bad = b.hasAttribute("data-must") && !v; b.classList.toggle("bad", bad);
-        if (bad) { miss.push(b.getAttribute("data-k")); first = first || b.querySelector("input"); }
-        if (v) lines.push("- " + b.getAttribute("data-k") + ": " + v);
+  // ── 사업부지 매각·매입 요청서: 적은 내용을 글로 만든다. 저장·전송은 하지 않는다. ?f=sell 이면 매각 요청부터 보인다
+  var rqs = [].slice.call(document.querySelectorAll("form.rq"));
+  if (rqs.length) {
+    var out = document.getElementById("rqout"), txt = document.getElementById("rqtext"), msg = document.getElementById("rqmsg"), sms = document.getElementById("rqsms"), mail = document.getElementById("rqmail");
+    var rqpick = [].slice.call(document.querySelectorAll("[data-rq]"));
+    var setRq = function (f) {
+      rqs.forEach(function (r) { r.hidden = r.getAttribute("data-f") !== f; });
+      rqpick.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-rq") === f ? "true" : "false"); });
+      out.hidden = true;
+    };
+    rqpick.forEach(function (b) { b.addEventListener("click", function () { setRq(b.getAttribute("data-rq")); }); });
+    if (/[?&]f=sell/.test(location.search)) setRq("sell");
+    rqs.forEach(function (rq) {
+      var err = rq.querySelector(".rqerr"), title = rq.getAttribute("data-title");
+      rq.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var lines = ["[" + title + "]"], miss = [], first = null;
+        [].forEach.call(rq.querySelectorAll("[data-k]"), function (b) {
+          var t = b.querySelector("input[type=text],textarea"), v = t ? t.value.trim() : [].map.call(b.querySelectorAll("input:checked"), function (i) { return i.value; }).join(", ");
+          var bad = b.hasAttribute("data-must") && !v; b.classList.toggle("bad", bad);
+          if (bad) { miss.push(b.getAttribute("data-k")); first = first || b.querySelector("input"); }
+          if (v) lines.push("- " + b.getAttribute("data-k") + ": " + v);
+        });
+        err.hidden = !miss.length; err.textContent = miss.length ? miss.join(", ") + " 칸을 적어 주세요." : "";
+        if (miss.length) { out.hidden = true; first.focus(); return; }
+        txt.value = lines.join("\n"); msg.textContent = ""; sms.href = "sms:" + sms.getAttribute("data-to") + "?&body=" + encodeURIComponent(txt.value);
+        if (mail) mail.href = "mailto:" + mail.getAttribute("data-to") + "?subject=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(txt.value);
+        out.hidden = false; out.focus({ preventScroll: true }); out.scrollIntoView();
       });
-      err.hidden = !miss.length; err.textContent = miss.length ? miss.join(", ") + " 칸을 적어 주세요." : "";
-      if (miss.length) { out.hidden = true; first.focus(); return; }
-      txt.value = lines.join("\n"); msg.textContent = ""; sms.href = "sms:" + sms.getAttribute("data-to") + "?&body=" + encodeURIComponent(txt.value);
-      out.hidden = false; out.focus({ preventScroll: true }); out.scrollIntoView();
+      rq.addEventListener("input", function () { out.hidden = true; }); // 고치면 다시 만들게 해서 옛 글을 보내지 않도록 한다
     });
-    rq.addEventListener("input", function () { out.hidden = true; }); // 고치면 다시 만들게 해서 옛 글을 보내지 않도록 한다
     document.getElementById("rqcopy").addEventListener("click", function () {
       var ok = function () { msg.textContent = "복사했습니다. 카카오톡을 열고 대화창에 붙여 넣어 주세요."; }, no = function () { txt.focus(); txt.select(); msg.textContent = "글을 모두 선택해 두었습니다. 길게 누르거나 Ctrl+C로 복사해 주세요."; };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt.value).then(ok, no); else no();
