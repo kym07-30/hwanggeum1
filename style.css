@@ -970,3 +970,25 @@ h2.rd+.cap{margin-bottom:22px}
 
 /* 거래량 탭: 토지거래허가구역 실거래가 시차 안내(26.12.19) */
 .tohnote{margin-top:12px;padding:12px 16px;background:var(--lime-s);border-left:3px solid var(--navy);font-size:15px;font-weight:600;line-height:1.75;color:var(--navy)}
+
+/* ── 첫 화면 밝은 머리 구역(26.12.19): 밝은 시안의 맨 앞을 옮김. 간편 접수 양식(.ask)이 이 안에 들어간다 */
+.lhero{position:relative;background:#F7F9F3 linear-gradient(90deg,#F7F9F3 0%,rgba(247,249,243,.94) 30%,rgba(247,249,243,.35) 52%,rgba(247,249,243,0) 70%),url("img/hero-light.jpg");background:linear-gradient(90deg,#F7F9F3 0%,rgba(247,249,243,.94) 30%,rgba(247,249,243,.35) 52%,rgba(247,249,243,0) 70%),url("img/hero-light.jpg") right center/cover no-repeat #F7F9F3;border-bottom:1px solid var(--line)}
+.lhero .wrap{padding-top:56px;padding-bottom:60px}
+.lh-in{width:min(640px,55%)}
+.lh-loc{display:inline-flex;align-items:center;gap:7px;margin:0 0 22px;padding:8px 14px;background:rgba(255,255,255,.9);border:1px solid rgba(24,51,47,.12);border-radius:999px;font-size:13px;font-weight:700;color:var(--navy)}
+.lh-loc svg{width:15px;height:15px}
+.lhero h1{font-size:clamp(34px,4.2vw,56px);font-weight:800;letter-spacing:-.045em;line-height:1.22;color:#16221F}
+.lhero h1 span{background:linear-gradient(transparent 82%,var(--lime) 82%)}
+.lh-sub{margin:22px 0 28px;font-size:16px;line-height:1.9;color:#4F5D56}
+.lhero .ask{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1px solid rgba(24,51,47,.12);border-radius:14px;overflow:hidden}
+.lhero .ask-tabs{align-items:center;padding:0 14px;background:rgba(244,248,238,.7)}
+.lhero .ask-tabs button{flex:0 0 auto;padding:0 14px;font-size:16px}.lhero .ask-tabs button.on{background:none}
+.ask-hint{margin-left:auto;font-size:13px;font-weight:600;color:var(--sub)}
+.lhero .ask-grid{grid-template-columns:1.3fr 1fr 1fr;gap:12px;padding:16px 16px 6px}
+.lhero .ask-grid input,.lhero .ask-grid select{border-radius:8px;border-color:#D5DDD2;height:46px}
+.lhero .ask-grid .btn{border-radius:8px;min-height:46px}
+.lhero .ask-agree{padding:8px 16px 14px}.lhero .ask-msg{padding-left:16px;padding-right:16px}
+@media (max-width:1000px){.lh-in{width:min(640px,72%)}}
+@media (max-width:760px){.lhero{background:linear-gradient(180deg,rgba(247,249,243,0) 0,rgba(247,249,243,.55) 150px,#F7F9F3 215px),url("img/hero-light.jpg") 62% top/auto 235px no-repeat #F7F9F3}
+.lhero .wrap{padding-top:228px;padding-bottom:36px}.lh-in{width:100%}.lh-loc{margin-bottom:14px;font-size:12px;padding:7px 11px}.lh-sub{margin:14px 0 20px;font-size:14.5px;line-height:1.8}.lh-sub br{display:none}
+.lhero .ask-grid{grid-template-columns:1fr 1fr}.lhero .ask-grid label:first-child,.lhero .ask-grid .btn{grid-column:1/-1}.ask-hint{display:none}.lhero .ask-tabs button{flex:1}}
