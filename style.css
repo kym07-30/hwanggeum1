@@ -915,3 +915,6 @@ h2.rd+.cap{margin-bottom:22px}
 .dark .tbl thead th{color:rgba(255,255,255,.9);background:rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.55)}
 .cv-tbl thead th:nth-child(n+3),.cv-tbl td:nth-child(n+3){text-align:center;width:7.5%}
 @media (max-width:640px){.tbl thead th{font-size:12.5px}}
+
+/* 문장 묶음(26.12.19): 넓은 화면에서는 문장이 줄에 다 안 들어가면 통째로 다음 줄에서 시작한다 */
+@media (min-width:761px){.snt{display:inline-block;max-width:100%}}

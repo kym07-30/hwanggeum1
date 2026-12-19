@@ -201,3 +201,19 @@
     if (name && window.gtag) window.gtag("event", name, { link_url: h, page_path: location.pathname });
   });
 })();
+
+// 줄넘김 다듬기(26.12.19 대표): 다음 문장의 첫 낱말만 줄 끝에 걸리거나, 마지막 줄에 짧은 낱말 하나만 남지 않게
+// 짧은 낱말을 옆 낱말과 붙인다(줄바꿈 없는 공백). 글 내용은 바꾸지 않는다
+(function () {
+  var NB = "\u00a0", els = document.querySelectorAll("main p, main li, main dd, main summary, main td.wrapok, main figcaption");
+  [].forEach.call(els, function (el) {
+    if (el.querySelector("p,li,ul,ol,table,div,input,textarea,select")) return;
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n, last = null;
+    while ((n = w.nextNode())) {
+      if (n.parentNode.closest("a.btn,button,code,pre")) continue;
+      n.data = n.data.replace(/([다요까]\.|:) (\S{1,4}) (?=\S{1,7}(\s|$))/g, "$1 $2" + NB);
+      if (/\S/.test(n.data)) last = n;
+    }
+    if (last && last.parentNode === el) last.data = last.data.replace(/(\S{1,8}) (\S{1,4}\s*)$/, "$1" + NB + "$2");
+  });
+})();
