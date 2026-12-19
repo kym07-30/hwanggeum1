@@ -217,3 +217,31 @@
     if (last && last.parentNode === el) last.data = last.data.replace(/(\S{1,8}) (\S{1,4}\s*)$/, "$1" + NB + "$2");
   });
 })();
+
+// ── 첫 화면 간편 접수(26.12.19): 필수 칸·동의를 화면에서 먼저 확인하고 보낸다. 받는 쪽은 저장 여부와 상관없이 같은 응답을 주므로 응답으로 성공을 가리지 않는다
+(function () {
+  var f = document.querySelector("form.ask"); if (!f) return;
+  var type = "buy", msg = f.querySelector(".ask-msg"), go = f.querySelector("button[type=submit]"), q = function (n) { return f.querySelector("[name=" + n + "]"); };
+  f.querySelectorAll(".ask-tabs button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      f.querySelectorAll(".ask-tabs button").forEach(function (x) { x.classList.remove("on"); x.setAttribute("aria-pressed", "false"); });
+      b.classList.add("on"); b.setAttribute("aria-pressed", "true"); type = b.getAttribute("data-type");
+      f.querySelectorAll("[data-buy]").forEach(function (el) { var v = el.getAttribute("data-" + type); if (el.tagName === "INPUT") el.placeholder = v; else el.textContent = v; });
+      msg.textContent = ""; msg.className = "ask-msg";
+    });
+  });
+  function say(t, c) { msg.textContent = t; msg.className = "ask-msg " + c; }
+  f.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var place = q("place").value.trim(), phone = q("phone").value.trim();
+    if (!place) { say("지역·단지를 적어 주세요.", "warn"); q("place").focus(); return; }
+    if (phone.replace(/\D/g, "").length < 9) { say("연락처를 확인해 주세요.", "warn"); q("phone").focus(); return; }
+    if (!q("agree").checked) { say("개인정보 수집·이용 동의에 표시해 주세요.", "warn"); return; }
+    go.disabled = true; say("보내는 중입니다…", "");
+    var body = new URLSearchParams({ type: type, place: place, deal: q("deal").value, price: q("price").value.trim(), when: q("when").value.trim(), phone: phone, agree: "Y", hp: q("hp").value });
+    fetch(f.getAttribute("data-url"), { method: "POST", mode: "no-cors", body: body }).then(function () {
+      say("접수되었습니다. 확인 후 연락드립니다.", "ok"); ["place", "price", "when", "phone"].forEach(function (n) { q(n).value = ""; }); q("agree").checked = false;
+      if (window.wcs && wcs.event) { try { wcs.event("form", "ask_" + type); } catch (x) {} }
+    }).catch(function () { say("전송이 되지 않았습니다. 전화나 문자로 연락 주세요.", "warn"); }).then(function () { go.disabled = false; });
+  });
+})();

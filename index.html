@@ -34,7 +34,7 @@
     <div class="btns">
       <a class="btn fill" href="tel:0312636400">전화 상담 031-263-6400</a>
       <a class="btn kakao" href="https://open.kakao.com/o/sWfFJIci" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
-      <a class="btn" href="#contact">상담 신청</a>
+      <a class="btn" href="#ask">간편 접수</a>
     </div>
     <dl class="biz">
       <div><dt>상호명</dt><dd>황금1번지공인중개사사무소</dd></div>
@@ -53,6 +53,26 @@
   <p class="note">공개 통계를 그대로 옮긴 것입니다. 붉은색은 오름, 푸른색은 내림. 12.19에 갱신. <a href="market.html">자세히 보기</a></p>
 </aside>
 </div></div>
+<section class="askbar" id="ask" aria-labelledby="askH"><div class="wrap">
+  <div class="ask-head"><h2 id="askH">간편 접수</h2><p>접수하여 주시면 확인 후 연락드립니다.</p></div>
+  <form class="ask" data-url="https://script.google.com/macros/s/AKfycbwDEE6U8_9unegKT-ZGENWqAdUpSKR0lQJFKqEb6KdoDycJGyKnlMIK9wdF8piXjwJ3Gg/exec" novalidate>
+    <div class="ask-tabs" role="group" aria-label="의뢰 유형">
+      <button type="button" class="on" data-type="buy" aria-pressed="true">집 구하기</button>
+      <button type="button" data-type="sell" aria-pressed="false">집 내놓기</button>
+    </div>
+    <div class="ask-grid">
+      <label><span data-buy="찾는 지역·단지" data-sell="내놓을 단지·동">찾는 지역·단지</span><input type="text" name="place" maxlength="100" placeholder="예) 진산마을 삼성5차" data-buy="예) 진산마을 삼성5차" data-sell="예) 삼성5차 000동"></label>
+      <label><span>거래 종류</span><select name="deal"><option>매매</option><option>전세</option><option>월세</option></select></label>
+      <label><span data-buy="예산" data-sell="희망 가격">예산</span><input type="text" name="price" maxlength="60" placeholder="예) 9억 안팎" data-buy="예) 9억 안팎" data-sell="예) 9억 5천"></label>
+      <label><span data-buy="입주 희망 시기" data-sell="이사 가능 시기">입주 희망 시기</span><input type="text" name="when" maxlength="60" placeholder="예) 내년 3월"></label>
+      <label><span>연락처</span><input type="tel" name="phone" maxlength="20" placeholder="010-0000-0000" autocomplete="tel"></label>
+      <button type="submit" class="btn fill">접수하기</button>
+    </div>
+    <input type="text" name="hp" class="ask-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="ask-agree"><input type="checkbox" name="agree"><span>상담을 위한 개인정보(연락처와 적은 내용) 수집·이용에 동의합니다. <a href="privacy.html">개인정보처리방침</a></span></label>
+    <p class="ask-msg" role="status"></p>
+  </form>
+</div></section>
 <section id="market" class="tint"><div class="wrap">
   <div class="sec-head"><div>
     <h2 class="t">이번 주 수지구, 숫자로 먼저 봅니다</h2></div>

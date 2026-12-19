@@ -944,3 +944,26 @@ h2.rd+.cap{margin-bottom:22px}
 .golist span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0}
 .golist a{flex:none;font-size:12.5px;font-weight:800;color:var(--navy);border:1px solid var(--navy);padding:2px 10px;text-decoration:none;white-space:nowrap;transition:background var(--t),color var(--t)}
 .golist a::after{content:" →"}.golist a:hover{background:var(--navy);color:#fff}
+
+/* ── 첫 화면 간편 접수(26.12.19) */
+.askbar{background:var(--paper);border-bottom:1px solid var(--line);padding:0}
+.askbar .wrap{display:grid;grid-template-columns:minmax(200px,.32fr) 1fr;gap:clamp(24px,4vw,56px);align-items:start;padding-top:44px;padding-bottom:44px}
+.ask-head h2{font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--navy)}
+.ask-head p{margin-top:10px;font-size:15.5px;line-height:1.7;color:var(--sub)}
+.ask{position:relative;background:#fff;border:1px solid var(--line);border-top:3px solid var(--navy)}
+.ask-tabs{display:flex;border-bottom:1px solid var(--line)}
+.ask-tabs button{flex:0 0 auto;min-height:50px;padding:0 22px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font:inherit;font-size:16px;font-weight:800;color:var(--mute);cursor:pointer}
+.ask-tabs button.on{color:var(--navy);border-bottom-color:var(--navy);background:var(--lime-s)}
+.ask-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;padding:18px 18px 8px}
+.ask-grid label{display:block;min-width:0}
+.ask-grid label span{display:block;margin-bottom:6px;font-size:13.5px;font-weight:700;color:var(--sub)}
+.ask-grid input,.ask-grid select{width:100%;height:48px;padding:0 12px;border:1px solid #9AA69F;border-radius:var(--r);background:#fff;font:inherit;font-size:15.5px;color:var(--ink)}
+.ask-grid input:focus,.ask-grid select:focus{outline:3px solid var(--gold-l);outline-offset:1px}
+.ask-grid .btn{align-self:end;min-height:48px;width:100%;cursor:pointer;font-family:inherit}
+.ask-grid .btn:disabled{opacity:.6}
+.ask-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.ask-agree{display:flex;align-items:flex-start;gap:8px;padding:8px 18px 16px;font-size:13.5px;line-height:1.6;color:var(--sub)}
+.ask-agree input{margin-top:4px;flex:none}.ask-agree a{color:inherit;white-space:nowrap}
+.ask-msg{padding:0 18px;font-size:14.5px;font-weight:700}.ask-msg.warn{padding-bottom:16px;color:var(--up)}.ask-msg.ok{padding-bottom:16px;color:var(--navy-2)}
+@media (max-width:900px){.askbar .wrap{grid-template-columns:1fr;gap:18px;padding-top:32px;padding-bottom:32px}}
+@media (max-width:640px){.ask-grid{grid-template-columns:1fr 1fr}.ask-grid label:first-child,.ask-grid .btn{grid-column:1/-1}.ask-tabs button{flex:1}}
