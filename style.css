@@ -939,3 +939,8 @@ h2.rd+.cap{margin-bottom:22px}
 .thline{padding:12px 14px;margin-top:-8px}.th-c{margin-left:0;flex:0 0 100%}}
 .oneline.dated{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
 .oneline .dt{flex:none;background:var(--navy);color:#fff;font-size:15px;font-weight:800;padding:3px 11px;letter-spacing:0}
+
+/* 대표 소개 상담 칸의 바로 가기 단추(26.12.19) */
+.golist span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0}
+.golist a{flex:none;font-size:12.5px;font-weight:800;color:var(--navy);border:1px solid var(--navy);padding:2px 10px;text-decoration:none;white-space:nowrap;transition:background var(--t),color var(--t)}
+.golist a::after{content:" →"}.golist a:hover{background:var(--navy);color:#fff}
