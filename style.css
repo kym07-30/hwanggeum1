@@ -992,3 +992,21 @@ h2.rd+.cap{margin-bottom:22px}
 @media (max-width:760px){.lhero{background:linear-gradient(180deg,rgba(247,249,243,0) 0,rgba(247,249,243,.55) 150px,#F7F9F3 215px),url("img/hero-light.jpg") 62% top/auto 235px no-repeat #F7F9F3}
 .lhero .wrap{padding-top:228px;padding-bottom:36px}.lh-in{width:100%}.lh-loc{margin-bottom:14px;font-size:12px;padding:7px 11px}.lh-sub{margin:14px 0 20px;font-size:14.5px;line-height:1.8}.lh-sub br{display:none}
 .lhero .ask-grid{grid-template-columns:1fr 1fr}.lhero .ask-grid label:first-child,.lhero .ask-grid .btn{grid-column:1/-1}.ask-hint{display:none}.lhero .ask-tabs button{flex:1}}
+
+/* 26.12.20 진산마을 단지 페이지·주간 시황 요약 */
+.dj-pts{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--navy)}
+.dj-pts li{padding:14px 0 14px 18px;border-bottom:1px solid var(--line);position:relative;color:var(--navy);font-weight:600}
+.dj-pts li::before{content:"";position:absolute;left:2px;top:24px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.dj-cards{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--navy);border-left:1px solid var(--line);margin-top:10px}
+.dj-cards a{display:block;padding:18px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background var(--t)}
+.dj-cards a:hover{background:#fff}
+.dj-cards b{display:block;color:var(--navy);font-weight:800;letter-spacing:-.03em}
+.dj-cards span{display:block;margin-top:4px;font-size:13px;color:var(--sub)}
+.wk{border-top:1px solid var(--navy);max-width:880px}
+.wk article{padding:20px 0;border-bottom:1px solid var(--line)}
+.wk h4{margin:0 0 10px;font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+.wk h4 time{font-variant-numeric:tabular-nums;color:var(--mute);font-weight:700;font-size:14px;margin-right:8px}
+.wk p{margin:0 0 8px;color:var(--sub)}
+.wk p b{color:var(--navy);margin-right:6px}
+.wk p.go{margin:10px 0 0;font-size:14px}
+@media (max-width:900px){.dj-cards{grid-template-columns:repeat(2,1fr)}}
