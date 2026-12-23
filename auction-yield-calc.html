@@ -34,8 +34,8 @@
       <p>물건 종류에 따라 취득세 등과 중개보수의 자동 산출 기준이 달라집니다.</p>
       <div class="yc-seg" role="radiogroup" aria-label="물건 종류"><label><input type="radio" name="kind" value="house" checked><span>주택</span></label><label><input type="radio" name="kind" value="shop"><span>상가</span></label></div>
       <label class="yc-chk" id="over85Row"><input type="checkbox" id="over85">전용면적 85㎡ 초과 <small>농어촌특별세 0.2%가 더해집니다</small></label>
-      <h2 style="margin-top:6px"><i>쓰임</i>임대 · 실거주</h2>
-      <p>임대는 수익률을, 실거주는 필요한 자기자금과 대출이자 부담을 계산합니다.</p>
+      <h2 style="margin-top:6px"><i>쓰임</i><span id="useT">임대 · 실거주</span></h2>
+      <p id="useP">임대는 수익률을, 실거주는 필요한 자기자금과 대출이자 부담을 계산합니다.</p>
       <div class="yc-seg" role="radiogroup" aria-label="쓰임"><label><input type="radio" name="use" value="rent" checked><span>임대</span></label><label><input type="radio" name="use" value="live"><span>실거주</span></label></div>
       <p class="yc-hint" id="houseHint">주택 취득세는 1주택(기본세율) 기준으로 산출합니다. 보유 주택 수, 법인 취득, 조정대상지역 여부에 따라 더 높은 세율이 적용될 수 있으므로 확정 금액은 직접 수정하시기 바랍니다.</p>
     </div>
@@ -140,7 +140,7 @@
       <li><b>표면수익률(Gross Yield)</b> = 연 임대료 ÷ (입찰가 − 보증금). 취득 부대비용·공실·운영경비·이자를 반영하지 않아 가장 높게 산출됩니다.</li>
       <li><b>무차입 수익률(ROI)</b> = 순영업소득(NOI) ÷ (총취득원가 − 보증금). 차입이 없다고 가정한 자산 자체의 수익력입니다.</li>
       <li><b>자기자본수익률(ROE)</b> = 세전현금흐름(NOI − 대출이자) ÷ 실투자금(총취득원가 − 보증금 − 대출금). 차입 효과가 반영된 지표입니다.</li>
-      <li><b>총취득원가</b> = 입찰가 + 취득세 등 + 소유권이전비용 + 명도비 + 인수 금액. 실거주를 고르면 수익률 대신 필요 자기자금(총취득원가 − 대출금)과 월 대출이자를 보여 줍니다.</li>
+      <li><b>총취득원가</b> = 입찰가 + 취득세 등 + 소유권이전비용 + 명도비 + 인수 금액. 실거주(상가는 직접 사용)를 고르면 수익률 대신 필요 자기자금(총취득원가 − 대출금)과 월 대출이자를 보여 줍니다.</li>
     </ul></div>
     <div><h3>매매로 살 때와의 비교</h3><ul>
       <li>매매는 예상 시세로 사는 경우로 계산합니다. 매매 총비용 = 예상 시세 + 취득세 등 + 소유권이전비용 + 중개보수.</li>
@@ -275,6 +275,10 @@ if (typeof module !== "undefined") { module.exports = auctionTax; module.exports
   function auto() {
     var p = num("price"), m = num("market"), house = kind() === "house", lv = live();
     $("over85Row").hidden = !house; $("houseHint").hidden = !house; $("rentVat").hidden = house;
+    var own = house ? "실거주" : "직접 사용"; // 상가는 「실거주」 대신 「직접 사용」(대표 26.12.23)
+    document.querySelector('input[name="use"][value="live"]').nextElementSibling.textContent = own;
+    $("useT").textContent = "임대 · " + own;
+    $("useP").textContent = "임대는 수익률을, " + own + (house ? "는" : "은") + " 필요한 자기자금과 대출이자 부담을 계산합니다.";
     [].forEach.call(document.querySelectorAll(".yc-rentonly"), function (e) { e.hidden = lv; });
     $("s1t").textContent = lv ? "입찰가·예상 시세" : "입찰가·예상 시세·예상 임대 조건";
     $("s1p").textContent = lv ? "입찰가와 예상 시세를 입력합니다." : "입찰가와 예상 시세, 낙찰 후 예상되는 임대 조건을 입력합니다. 다수 호실은 합계 기준입니다.";
