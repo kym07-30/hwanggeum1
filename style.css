@@ -1061,6 +1061,7 @@ section.yc{padding:40px 0 56px}section.yc.yc-read{padding:48px 0 52px}
 .yc-acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .yc-btn{flex:1;min-width:130px;text-align:center;border:1px solid var(--navy);background:#fff;color:var(--navy);font:inherit;font-weight:600;padding:11px 14px;border-radius:2px;cursor:pointer;text-decoration:none}
 .yc-btn.yc-go{background:var(--navy);color:#fff}
+.yc-btn.yc-tel{flex:1 0 100%;white-space:nowrap} /* 대표 26.12.23: 전화번호가 잘리지 않게 상담 단추는 늘 아래 줄 전체 너비 */
 .yc-read h2{margin:0 0 14px;padding:0;border:0;font-size:22px;color:var(--navy)}
 .yc-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px 40px}
 .yc-cols h3{margin:0 0 6px;font-size:16.5px}

@@ -104,7 +104,7 @@
     </ul></div>
     <div><h3>레버리지 효과</h3><ul>
       <li>무차입 수익률(ROI)이 대출금리를 웃돌면 정(+)의 레버리지로 ROE가 상승하고, 밑돌면 부(−)의 레버리지로 ROE가 하락합니다.</li>
-      <li>변동금리 대출은 금리 민감도 분석에서 1~2%p 상승 시의 현금흐름과 손익분기 금리를 확인하시기 바랍니다.</li>
+      <li>변동금리 대출은 금리 민감도 분석에서 금리 상승 시의 현금흐름과 손익분기 금리를 확인하시기 바랍니다.</li>
       <li>원리금 분할상환 조건이면 실제 부채서비스액(DS)은 본 계산보다 큽니다.</li>
     </ul></div>
     <div><h3>산출에 반영되지 않은 항목</h3><ul>
@@ -153,8 +153,8 @@ function yieldCalc(inp) {
     lever: null, sens: []
   };
   if (loan > 0 && out.yAsset !== null) out.lever = out.yAsset > rate ? "up" : out.yAsset < rate ? "down" : "same";
-  if (loan > 0) [-1, 0, 1, 2].forEach(function (d) {
-    var r = Math.max(rate + d, 0);
+  if (loan > 0) [-0.5, -0.25, 0, 0.25, 0.5].forEach(function (d) {
+    var r = rate + d; if (r < 0) return;
     out.sens.push({ d: d, rate: r, cashM: cash(r) / 12, yEquity: pct(cash(r), equity) });
   });
   return out;
