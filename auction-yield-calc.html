@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>경매 수익률 계산기 — 입찰가·예상 임대료로 보는 주택·상가 수익률 | 황금1번지공인중개사사무소</title>
-<meta name="description" content="입찰가·예상 임대료·대출 조건으로 표면수익률, 무차입 수익률(ROI), 자기자본수익률(ROE)을 산출하는 경매 수익률 계산기. 주택·상가별 취득세 자동 산출, 금리 민감도 분석 포함.">
+<meta name="description" content="입찰가·예상 임대료·대출 조건으로 표면수익률, 무차입 수익률(ROI), 자기자본수익률(ROE)을 산출하는 경매 수익률 계산기. 주택·상가별 취득세 자동 산출, 입찰가 민감도 분석 포함.">
 <link rel="canonical" href="https://www.xn--1-ss6e479a00m52o.com/auction-yield-calc.html"><meta property="og:url" content="https://www.xn--1-ss6e479a00m52o.com/auction-yield-calc.html">
 <meta name="google-site-verification" content="3qj2hRML3I3zRn9wks-of-dg1LaILDPDzzEUiv7voqY"><meta name="naver-site-verification" content="eb12f06abc9cf90d998be09a46efa75be03910a5">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="황금1번지공인중개사사무소">
-<meta property="og:title" content="경매 수익률 계산기 — 입찰가·예상 임대료로 보는 주택·상가 수익률 | 황금1번지공인중개사사무소"><meta property="og:description" content="입찰가·예상 임대료·대출 조건으로 표면수익률, 무차입 수익률(ROI), 자기자본수익률(ROE)을 산출하는 경매 수익률 계산기. 주택·상가별 취득세 자동 산출, 금리 민감도 분석 포함.">
+<meta property="og:title" content="경매 수익률 계산기 — 입찰가·예상 임대료로 보는 주택·상가 수익률 | 황금1번지공인중개사사무소"><meta property="og:description" content="입찰가·예상 임대료·대출 조건으로 표면수익률, 무차입 수익률(ROI), 자기자본수익률(ROE)을 산출하는 경매 수익률 계산기. 주택·상가별 취득세 자동 산출, 입찰가 민감도 분석 포함.">
 <meta property="og:image" content="https://www.xn--1-ss6e479a00m52o.com/img/og.png">
 <meta name="theme-color" content="#18332F">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/icon-180.png">
@@ -27,7 +27,7 @@
   <a class="cta" href="#contact">상담 신청</a>
 </div></header>
 <main id="main">
-<div class="page-head"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › <a href="auction.html">경매</a> › 경매 수익률 계산기</p><h1>경매 수익률 계산기</h1><p class="lead"><span class="snt">입찰가·예상 임대 조건·대출 조건을 입력하면 표면수익률, 무차입 수익률(ROI), 자기자본수익률(ROE)을 산출합니다.</span> <span class="snt">공실률과 금리 변동에 따른 민감도도 함께 확인할 수 있습니다.</span></p></div></div><section class="yc"><div class="wrap yc-grid">
+<div class="page-head"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › <a href="auction.html">경매</a> › 경매 수익률 계산기</p><h1>경매 수익률 계산기</h1><p class="lead"><span class="snt">입찰가·예상 임대 조건·대출 조건을 입력하면 표면수익률, 무차입 수익률(ROI), 자기자본수익률(ROE)을 산출합니다.</span> <span class="snt">입찰가를 달리했을 때의 수익률도 함께 확인할 수 있습니다.</span></p></div></div><section class="yc"><div class="wrap yc-grid">
   <form id="f" autocomplete="off" onsubmit="return false">
     <div class="yc-step">
       <h2><i>물건 종류</i>주택 · 상가</h2>
@@ -92,9 +92,10 @@
       </tbody></table>
     </div>
     <div class="yc-card" id="sensCard" hidden>
-      <h3>금리 민감도 분석</h3>
-      <table><thead><tr><th>대출금리</th><th>월 세전현금흐름</th><th>ROE</th></tr></thead><tbody id="sens"></tbody></table>
+      <h3>입찰가 민감도 분석</h3>
+      <table><thead><tr><th>입찰가</th><th class="yc-eq">실투자금</th><th>월 세전현금흐름</th><th>ROE</th></tr></thead><tbody id="sens"></tbody></table>
       <p style="margin:10px 0 0;font-size:14px;color:var(--sub)" id="extra"></p>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--sub)" id="sensNote"></p>
     </div>
     <div class="yc-acts">
       <button type="button" class="yc-btn" id="reset">초기화</button>
@@ -113,7 +114,7 @@
     </ul></div>
     <div><h3>레버리지 효과</h3><ul>
       <li>무차입 수익률(ROI)이 대출금리를 웃돌면 정(+)의 레버리지로 ROE가 상승하고, 밑돌면 부(−)의 레버리지로 ROE가 하락합니다.</li>
-      <li>변동금리 대출은 금리 민감도 분석에서 금리 상승 시의 현금흐름과 손익분기 금리를 확인하시기 바랍니다.</li>
+      <li>입찰가 민감도 분석에서 입찰가에 따른 실투자금과 ROE의 변화를 확인하시기 바랍니다. 변동금리 대출은 손익분기 금리도 함께 확인하시기 바랍니다.</li>
       <li>원리금 분할상환 조건이면 실제 부채서비스액(DS)은 본 계산보다 큽니다.</li>
     </ul></div>
     <div><h3>경매에서 따로 확인할 사항</h3><ul>
@@ -186,7 +187,21 @@ function auctionTax(kind, price, over85) {
   var edu = r3(acq * 0.5 * 0.2), rural = over85 ? 0.2 : 0;
   return { acq: acq, edu: edu, rural: rural, total: r3(acq + edu + rural) };
 }
-if (typeof module !== "undefined") module.exports = auctionTax;</script>
+function auctionSens(inp, kind, over85, autoTax) {
+  var calc = typeof yieldCalc !== "undefined" ? yieldCalc : require("./수익률_계산.js").yieldCalc;
+  var base = Number(inp.price), out = [];
+  if (!(base > 0)) return out;
+  [-2000, -1000, 0, 1000, 2000].forEach(function (d) {
+    var p = base + d; if (p <= 0) return;
+    var o = {}; for (var k in inp) o[k] = inp[k];
+    o.price = p; o.fee = 0;
+    if (autoTax) o.tax = Math.round(p * auctionTax(kind, p, over85).total / 100);
+    var r = calc(o);
+    out.push({ d: d, price: p, tax: o.tax, equity: r.equity, cashM: r.cashM, yEquity: r.yEquity });
+  });
+  return out;
+}
+if (typeof module !== "undefined") { module.exports = auctionTax; module.exports.auctionSens = auctionSens; }</script>
 <script>(function () {
   var ids = ["price", "deposit", "rent", "vacancy", "tax", "etc", "opex", "loan", "rate"];
   var money = ["price", "deposit", "rent", "tax", "etc", "opex", "loan"];
@@ -234,11 +249,13 @@ if (typeof module !== "undefined") module.exports = auctionTax;</script>
     set("noi", has ? won(r.noi) : "–", has && r.noi < 0);
     set("interest", has ? (r.interest > 0 ? "−" : "") + won(r.interest) : "–");
     set("cash", has ? won(r.cash) : "–", has && r.cash < 0);
-    var sc = $("sensCard"); sc.hidden = !(has && r.sens.length);
-    if (has && r.sens.length) {
-      $("sens").innerHTML = r.sens.map(function (s) {
-        return "<tr" + (s.d === 0 ? ' class="now"' : "") + "><td>" + s.rate.toFixed(2) + "%" + (s.d === 0 ? " (현재)" : "") + "</td><td" + (s.cashM < 0 ? ' class="neg"' : "") + ">" + won(s.cashM) + "</td><td" + (s.yEquity !== null && s.yEquity < 0 ? ' class="neg"' : "") + ">" + pct(s.yEquity) + "</td></tr>";
+    var ps = has ? auctionSens(inp, kind(), kind() === "house" && $("over85").checked, autoOn) : [];
+    var sc = $("sensCard"); sc.hidden = !ps.length;
+    if (ps.length) {
+      $("sens").innerHTML = ps.map(function (s) {
+        return "<tr" + (s.d === 0 ? ' class="now"' : "") + "><td>" + won(s.price) + (s.d === 0 ? " (현재)" : "") + '</td><td class="yc-eq' + (s.equity <= 0 ? " neg" : "") + '">' + won(s.equity) + "</td><td" + (s.cashM < 0 ? ' class="neg"' : "") + ">" + won(s.cashM) + "</td><td" + (s.yEquity !== null && s.yEquity < 0 ? ' class="neg"' : "") + ">" + pct(s.yEquity) + "</td></tr>";
       }).join("");
+      $("sensNote").textContent = autoOn ? "입찰가만 1,000만 원씩 달리한 값입니다. 대출금은 고정, 취득세 등은 입찰가에 따라 다시 산출합니다." : "입찰가만 1,000만 원씩 달리한 값입니다. 대출금과 직접 입력한 취득세 등은 고정입니다.";
       var ex = [];
       if (r.breakRate !== null) ex.push("손익분기 금리 " + r.breakRate.toFixed(2) + "%");
       if (r.cover !== null) ex.push("이자보상배율(NOI ÷ 대출이자) " + r.cover.toFixed(2) + "배");

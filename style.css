@@ -1092,3 +1092,7 @@ body:has(.yc) .float{display:none}
 .yc-step>p.yc-hint{font-size:13px;margin:0 0 14px}
 .yc-cols>div:last-child:nth-child(odd){grid-column:1/-1}
 .yc-cols a{color:var(--navy);font-weight:600}
+/* 입찰가 민감도 표(경매 쪽): 네 칸이라 글자를 조금 줄이고, 좁은 화면에서는 실투자금 칸을 뺀다 */
+#sens td:first-child{white-space:nowrap}
+.yc-eq+td,.yc-eq{font-size:14px}
+@media (max-width:520px){.yc .yc-eq{display:none}}

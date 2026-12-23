@@ -207,7 +207,7 @@ if (typeof module !== "undefined") module.exports = { yieldCalc: yieldCalc, TAX_
     set("noi", has ? won(r.noi) : "–", has && r.noi < 0);
     set("interest", has ? (r.interest > 0 ? "−" : "") + won(r.interest) : "–");
     set("cash", has ? won(r.cash) : "–", has && r.cash < 0);
-    var sc = $("sensCard"); sc.hidden = !(has && r.sens.length);
+    var sc = $("sensCard"); sc.hidden = !(has && r.sens.length && inp.rate > 0);
     if (has && r.sens.length) {
       $("sens").innerHTML = r.sens.map(function (s) {
         return "<tr" + (s.d === 0 ? ' class="now"' : "") + "><td>" + s.rate.toFixed(2) + "%" + (s.d === 0 ? " (현재)" : "") + "</td><td" + (s.cashM < 0 ? ' class="neg"' : "") + ">" + won(s.cashM) + "</td><td" + (s.yEquity !== null && s.yEquity < 0 ? ' class="neg"' : "") + ">" + pct(s.yEquity) + "</td></tr>";
