@@ -1107,4 +1107,4 @@ body:has(.yc) .float{display:none}
 /* 계산기 칸: 예시(placeholder)와 자동 산출 값은 연하게, 손으로 넣은 값만 진하게(대표 26.12.23) */
 .yc-in input{font-weight:600}
 .yc-in input::placeholder{color:#CBD1CC;opacity:1;font-weight:400}
-.yc-in input.yc-auto{color:#9AA39D;font-weight:400}
+.yc-step h2 i{white-space:nowrap}
