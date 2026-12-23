@@ -1104,3 +1104,6 @@ body:has(.yc) .float{display:none}
 @media (max-width:520px){.yc-big.yc-bigw{font-size:30px}#vsCard table{font-size:13.5px}}
 /* 경매 계산기 STEP 1: 감정가를 첫 줄에 혼자, 둘째 줄에 예상 시세·입찰가(대표 26.12.23) */
 .yc-f:has(#market){grid-column:1}
+/* 계산기 칸: 예시(placeholder)와 자동 산출 값은 연하게, 손으로 넣은 값만 진하게(대표 26.12.23) */
+.yc-in input::placeholder{color:#B4BBB6;opacity:1}
+.yc-in input.yc-auto{color:#8A948E}

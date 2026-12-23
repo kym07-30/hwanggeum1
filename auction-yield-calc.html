@@ -53,7 +53,7 @@
     </div>
     <div class="yc-step">
       <h2><i>STEP 2</i>경매로 살 때 비용</h2>
-      <p>취득세 등은 입찰가 입력 시 법정 세율로 자동 산출되며, 확정 금액이 있으면 직접 수정할 수 있습니다.</p>
+      <p>취득세 등은 입찰가 입력 시 법정 세율로 자동 산출되며, 확정 금액이 있으면 직접 수정할 수 있습니다. 세율은 매매로 살 때와 같고, 기준 금액(입찰가)만 다릅니다.</p>
       <div class="yc-row">
         <div class="yc-f"><label for="tax">취득세 등 (농특세·지방교육세 포함)</label><div class="yc-in"><input id="tax" inputmode="decimal" placeholder="550"><span>만 원</span></div><small id="taxNote"></small><button type="button" class="yc-fill" data-fill="tax" hidden>자동 산출로 복원</button></div>
         <div class="yc-f"><label for="reg">소유권이전비용</label><div class="yc-in"><input id="reg" inputmode="decimal" placeholder="150"><span>만 원</span></div><small>법무사 보수, 국민주택채권 할인, 인지·증지 등</small></div>
@@ -273,8 +273,9 @@ if (typeof module !== "undefined") { module.exports = auctionTax; module.exports
   var AUTO = { tax: true, mTax: true, mFee: true };
   // 자동 산출: 취득세 등(경매는 입찰가, 매매는 예상 시세 기준)과 매매 중개보수 상한. 손으로 고치면 그 값을 쓰고, 단추로 자동 계산에 되돌린다.
   function taxLabel(t, p, base) {
-    return kind() !== "house" ? base + " × 4.6% (취득세 4% + 농어촌특별세 0.2% + 지방교육세 0.4%)"
-      : p > 0 ? base + " × " + pc(t.total) + "% (취득세 " + pc(t.acq) + "% + 지방교육세 " + pc(t.edu) + "%" + (t.rural ? " + 농어촌특별세 " + pc(t.rural) + "%" : "") + ") · 1주택 기준"
+    var b = p > 0 ? base + " " + won(p) : base;
+    return kind() !== "house" ? b + " × 4.6% (취득세 4% + 농어촌특별세 0.2% + 지방교육세 0.4%)"
+      : p > 0 ? b + " × " + pc(t.total) + "% (취득세 " + pc(t.acq) + "% + 지방교육세 " + pc(t.edu) + "%" + (t.rural ? " + 농어촌특별세 " + pc(t.rural) + "%" : "") + ") · 1주택 기준"
       : base + "에 따라 취득세 1~3%에 지방교육세를 더해 산출 · 1주택 기준";
   }
   function manual(id) { return "직접 입력" + (num(id) > 0 ? " · " + won(num(id)) : ""); }
@@ -295,9 +296,9 @@ if (typeof module !== "undefined") { module.exports = auctionTax; module.exports
     $("taxNote").textContent = AUTO.tax ? taxLabel(t, p, "입찰가") : manual("tax");
     $("mTaxNote").textContent = AUTO.mTax ? taxLabel(mt, m, "예상 시세") : manual("mTax");
     $("mFeeNote").textContent = !AUTO.mFee ? manual("mFee")
-      : m > 0 ? "예상 시세 × " + pc(bf.rate) + "%" + (bf.cap ? " (한도 " + bf.cap + "만 원)" : "") + " · 상한요율, 범위 내 협의"
+      : m > 0 ? "예상 시세 " + won(m) + " × " + pc(bf.rate) + "%" + (bf.cap ? " (한도 " + bf.cap + "만 원)" : "") + " · 상한요율, 범위 내 협의"
       : house ? "예상 시세 구간별 상한요율 0.4~0.7%, 범위 내 협의" : "예상 시세 × 0.9% · 상한요율, 범위 내 협의";
-    Object.keys(AUTO).forEach(function (k) { document.querySelector('[data-fill="' + k + '"]').hidden = AUTO[k]; });
+    Object.keys(AUTO).forEach(function (k) { document.querySelector('[data-fill="' + k + '"]').hidden = AUTO[k]; $(k).classList.toggle("yc-auto", AUTO[k]); });
   }
   function run() {
     var lv = live(), m = num("market");
