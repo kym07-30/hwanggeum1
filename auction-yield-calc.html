@@ -40,11 +40,12 @@
       <p class="yc-hint" id="houseHint">주택 취득세는 1주택(기본세율) 기준으로 산출합니다. 보유 주택 수, 법인 취득, 조정대상지역 여부에 따라 더 높은 세율이 적용될 수 있으므로 확정 금액은 직접 수정하시기 바랍니다.</p>
     </div>
     <div class="yc-step">
-      <h2><i>STEP 1</i><span id="s1t">입찰가·예상 시세·예상 임대 조건</span></h2>
-      <p id="s1p">입찰가와 예상 시세, 낙찰 후 예상되는 임대 조건을 입력합니다. 다수 호실은 합계 기준입니다.</p>
+      <h2><i>STEP 1</i><span id="s1t">입찰가·예상 시세·감정가·예상 임대 조건</span></h2>
+      <p id="s1p">입찰가와 예상 시세, 감정가, 낙찰 후 예상되는 임대 조건을 입력합니다. 다수 호실은 합계 기준입니다.</p>
       <div class="yc-row">
         <div class="yc-f"><label for="price">입찰가(낙찰가)</label><div class="yc-in"><input id="price" inputmode="decimal" placeholder="50,000"><span>만 원</span></div><small data-k="price"></small></div>
         <div class="yc-f"><label for="market">예상 시세</label><div class="yc-in"><input id="market" inputmode="decimal" placeholder="60,000"><span>만 원</span></div><small id="marketNote">매매로 살 때와 비교하는 기준 가격</small></div>
+        <div class="yc-f"><label for="appraisal">감정가</label><div class="yc-in"><input id="appraisal" inputmode="decimal" placeholder="62,000"><span>만 원</span></div><small id="apprNote">법원 감정평가액. 감정가 대비 낙찰가율을 계산합니다</small></div>
         <div class="yc-f yc-rentonly"><label for="deposit">예상 임대보증금</label><div class="yc-in"><input id="deposit" inputmode="decimal" placeholder="3,000"><span>만 원</span></div><small data-k="deposit"></small></div>
         <div class="yc-f yc-rentonly"><label for="rent">예상 월 임대료 <span id="rentVat" style="font-weight:400;color:var(--sub)" hidden>(VAT 별도)</span></label><div class="yc-in"><input id="rent" inputmode="decimal" placeholder="150"><span>만 원</span></div><small data-k="rent"></small></div>
         <div class="yc-f yc-rentonly"><label for="vacancy">공실률</label><div class="yc-in"><input id="vacancy" inputmode="decimal" placeholder="0"><span>%</span></div><small>연 1개월 공실 시 약 8.3%</small></div>
@@ -89,6 +90,8 @@
         <div><dt>무차입 수익률 <span class="yc-en">(ROI, Return on Investment)</span></dt><dd id="yAsset">–</dd></div>
         <div><dt>실투자금 <span class="yc-en">(Equity)</span></dt><dd id="equity">–</dd></div>
         <div><dt>월 세전현금흐름</dt><dd id="cashM">–</dd></div>
+        <div><dt>감정가 대비 낙찰가율</dt><dd id="rtAppr">–</dd></div>
+        <div><dt>시세 대비 입찰가</dt><dd id="rtRatio">–</dd></div>
       </dl>
       <div class="yc-note" id="lever" hidden></div>
     </div>
@@ -99,8 +102,10 @@
       <dl class="yc-tri">
         <div><dt>총취득원가</dt><dd id="lvTotal">–</dd></div>
         <div><dt>월 대출이자</dt><dd id="lvInt">–</dd></div>
+        <div><dt>감정가 대비 낙찰가율</dt><dd id="lvAppr">–</dd></div>
         <div><dt>시세 대비 입찰가</dt><dd id="lvRatio">–</dd></div>
         <div><dt>매매 대비 추가 차익</dt><dd id="lvGain">–</dd></div>
+        <div><dt>입찰가 대비 LTV</dt><dd id="lvLtv">–</dd></div>
       </dl>
     </div>
     <div class="yc-card" id="vsCard" hidden>
@@ -146,6 +151,7 @@
       <li>매매는 예상 시세로 사는 경우로 계산합니다. 매매 총비용 = 예상 시세 + 취득세 등 + 소유권이전비용 + 중개보수.</li>
       <li>경매 총비용 = 입찰가 + 취득세 등 + 소유권이전비용 + 명도비 + 인수 금액.</li>
       <li><b>경매로 살 때 추가 차익</b> = 매매 총비용 − 경매 총비용. 음수이면 경매가 매매보다 더 드는 경우입니다.</li>
+      <li><b>감정가 대비 낙찰가율</b> = 입찰가 ÷ 감정가. 감정가는 감정 시점의 평가액이어서 현재 시세와 다를 수 있습니다.</li>
       <li>예상 시세는 추정치입니다. 같은 단지·면적의 최근 실거래가와 현재 나와 있는 매물을 함께 확인하시기 바랍니다.</li>
       <li>입찰가 민감도 분석에서 입찰가에 따른 추가 차익과 실투자금, ROE의 변화를 확인하시기 바랍니다.</li>
     </ul></div>
@@ -247,7 +253,7 @@ function auctionSens(inp, kind, over85, autoTax, mTotal) {
 }
 if (typeof module !== "undefined") { module.exports = auctionTax; module.exports.auctionSens = auctionSens; module.exports.brokerFee = brokerFee; }</script>
 <script>(function () {
-  var money = ["price", "market", "deposit", "rent", "tax", "reg", "evict", "assume", "opex", "mTax", "mReg", "mFee", "loan"];
+  var money = ["price", "market", "appraisal", "deposit", "rent", "tax", "reg", "evict", "assume", "opex", "mTax", "mReg", "mFee", "loan"];
   function $(id) { return document.getElementById(id); }
   function num(id) { var v = parseFloat(String($(id).value).replace(/,/g, "")); return isFinite(v) ? v : 0; }
   function comma(n) { return Math.round(n).toLocaleString("ko-KR"); }
@@ -280,8 +286,8 @@ if (typeof module !== "undefined") { module.exports = auctionTax; module.exports
     $("useT").textContent = "임대 · " + own;
     $("useP").textContent = "임대는 수익률을, " + own + (house ? "는" : "은") + " 필요한 자기자금과 대출이자 부담을 계산합니다.";
     [].forEach.call(document.querySelectorAll(".yc-rentonly"), function (e) { e.hidden = lv; });
-    $("s1t").textContent = lv ? "입찰가·예상 시세" : "입찰가·예상 시세·예상 임대 조건";
-    $("s1p").textContent = lv ? "입찰가와 예상 시세를 입력합니다." : "입찰가와 예상 시세, 낙찰 후 예상되는 임대 조건을 입력합니다. 다수 호실은 합계 기준입니다.";
+    $("s1t").textContent = lv ? "입찰가·예상 시세·감정가" : "입찰가·예상 시세·감정가·예상 임대 조건";
+    $("s1p").textContent = lv ? "입찰가와 예상 시세, 감정가를 입력합니다." : "입찰가와 예상 시세, 감정가, 낙찰 후 예상되는 임대 조건을 입력합니다. 다수 호실은 합계 기준입니다.";
     var t = auctionTax(kind(), p, over85()), mt = auctionTax(kind(), m, over85()), bf = brokerFee(kind(), m);
     if (AUTO.tax) $("tax").value = p > 0 ? comma(p * t.total / 100) : "";
     if (AUTO.mTax) $("mTax").value = m > 0 ? comma(m * mt.total / 100) : "";
@@ -304,6 +310,11 @@ if (typeof module !== "undefined") { module.exports = auctionTax; module.exports
     $("ltv").textContent = r.ltv !== null && inp.loan > 0 ? "입찰가 대비 LTV " + r.ltv.toFixed(1) + "%" : "";
     var ratio = m > 0 && hasP ? inp.price / m * 100 : null;
     $("marketNote").textContent = m > 0 ? (m >= 10000 ? won(m) : "") + (ratio !== null ? (m >= 10000 ? " · " : "") + "입찰가는 예상 시세의 " + ratio.toFixed(1) + "%" + (m !== inp.price ? " (시세보다 " + won(Math.abs(m - inp.price)) + (m > inp.price ? " 낮음)" : " 높음)") : "") : "") : "매매로 살 때와 비교하는 기준 가격";
+    var ap = num("appraisal"), apr = ap > 0 && hasP ? inp.price / ap * 100 : null;
+    $("apprNote").textContent = ap > 0 ? (ap >= 10000 ? won(ap) : "") + (apr !== null ? (ap >= 10000 ? " · " : "") + "낙찰가율 " + apr.toFixed(1) + "% (입찰가 ÷ 감정가)" : "") : "법원 감정평가액. 감정가 대비 낙찰가율을 계산합니다";
+    set("rtAppr", apr !== null ? apr.toFixed(1) + "%" : "–"); set("lvAppr", apr !== null ? apr.toFixed(1) + "%" : "–");
+    set("rtRatio", ratio !== null ? ratio.toFixed(1) + "%" : "–");
+    set("lvLtv", hasP && inp.loan > 0 && r.ltv !== null ? r.ltv.toFixed(1) + "%" : "–");
     $("resRent").hidden = lv; $("resLive").hidden = !lv; $("pnlCard").hidden = lv;
     if (!lv) {
       $("yEquity").innerHTML = (has && r.yEquity !== null ? r.yEquity.toFixed(2) : "–") + "<small>%</small>";
