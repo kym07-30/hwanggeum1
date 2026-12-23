@@ -1075,3 +1075,5 @@ section.yc{padding:40px 0 56px}section.yc.yc-read{padding:48px 0 52px}
 /* 자료실 맨 위의 계산기 들어가는 길 */
 .toolcard{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-left:4px solid var(--navy);padding:18px 22px;margin:28px 0 12px}
 .toolcard b{display:block;font-size:17px;color:var(--navy)}.toolcard span{display:block;font-size:14.5px;color:var(--sub);margin-top:2px}
+/* 대표 26.12.23 「상담 전화번호 잘렸다」: 오른쪽 아래에 떠 있는 연락 상자(.float)가 결과 칸과 상담 단추를 가려서, 계산기 쪽에서만 숨긴다(휴대폰 아래 띠 .bar 와 다른 쪽은 그대로) */
+body:has(.yc) .float{display:none}
