@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>경매 수익률 계산기 — 입찰가·예상 임대료로 보는 주택·상가 수익률 | 황금1번지공인중개사사무소</title>
-<meta name="description" content="입찰가·예상 임대료·대출 조건으로 표면수익률, 무차입 수익률(ROI), 자기자본수익률(ROE)을 산출하는 경매 수익률 계산기. 주택·상가별 취득세 자동 산출, 입찰가 민감도 분석 포함.">
+<title>경매 수익률 계산기 — 입찰가·예상 시세로 보는 주택·상가 수익률과 매매 대비 차익 | 황금1번지공인중개사사무소</title>
+<meta name="description" content="입찰가·예상 시세·예상 임대료·대출 조건으로 수익률(ROE·ROI)과 매매로 살 때 대비 추가 차익을 산출하는 경매 수익률 계산기. 임대·실거주 선택, 주택·상가별 취득세 자동 산출, 입찰가 민감도 분석 포함.">
 <link rel="canonical" href="https://www.xn--1-ss6e479a00m52o.com/auction-yield-calc.html"><meta property="og:url" content="https://www.xn--1-ss6e479a00m52o.com/auction-yield-calc.html">
 <meta name="google-site-verification" content="3qj2hRML3I3zRn9wks-of-dg1LaILDPDzzEUiv7voqY"><meta name="naver-site-verification" content="eb12f06abc9cf90d998be09a46efa75be03910a5">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="황금1번지공인중개사사무소">
-<meta property="og:title" content="경매 수익률 계산기 — 입찰가·예상 임대료로 보는 주택·상가 수익률 | 황금1번지공인중개사사무소"><meta property="og:description" content="입찰가·예상 임대료·대출 조건으로 표면수익률, 무차입 수익률(ROI), 자기자본수익률(ROE)을 산출하는 경매 수익률 계산기. 주택·상가별 취득세 자동 산출, 입찰가 민감도 분석 포함.">
+<meta property="og:title" content="경매 수익률 계산기 — 입찰가·예상 시세로 보는 주택·상가 수익률과 매매 대비 차익 | 황금1번지공인중개사사무소"><meta property="og:description" content="입찰가·예상 시세·예상 임대료·대출 조건으로 수익률(ROE·ROI)과 매매로 살 때 대비 추가 차익을 산출하는 경매 수익률 계산기. 임대·실거주 선택, 주택·상가별 취득세 자동 산출, 입찰가 민감도 분석 포함.">
 <meta property="og:image" content="https://www.xn--1-ss6e479a00m52o.com/img/og.png">
 <meta name="theme-color" content="#18332F">
 <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/icon-180.png">
@@ -27,39 +27,51 @@
   <a class="cta" href="#contact">상담 신청</a>
 </div></header>
 <main id="main">
-<div class="page-head"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › <a href="auction.html">경매</a> › 경매 수익률 계산기</p><h1>경매 수익률 계산기</h1><p class="lead"><span class="snt">입찰가·예상 임대 조건·대출 조건을 입력하면 표면수익률, 무차입 수익률(ROI), 자기자본수익률(ROE)을 산출합니다.</span> <span class="snt">입찰가를 달리했을 때의 수익률도 함께 확인할 수 있습니다.</span></p></div></div><section class="yc"><div class="wrap yc-grid">
+<div class="page-head"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › <a href="auction.html">경매</a> › 경매 수익률 계산기</p><h1>경매 수익률 계산기</h1><p class="lead"><span class="snt">입찰가·예상 시세·대출 조건을 입력하면 임대 수익률(ROE·ROI)이나 실거주에 필요한 자기자금을 산출합니다.</span> <span class="snt">예상 시세로 매매하는 경우와 비교한 추가 차익도 함께 확인할 수 있습니다.</span></p></div></div><section class="yc"><div class="wrap yc-grid">
   <form id="f" autocomplete="off" onsubmit="return false">
     <div class="yc-step">
       <h2><i>물건 종류</i>주택 · 상가</h2>
-      <p>물건 종류에 따라 취득세 등의 자동 산출 세율이 달라집니다.</p>
-      <div class="yc-seg" role="radiogroup" aria-label="물건 종류">
-        <label><input type="radio" name="kind" value="house" checked><span>주택</span></label>
-        <label><input type="radio" name="kind" value="shop"><span>상가</span></label>
-      </div>
+      <p>물건 종류에 따라 취득세 등과 중개보수의 자동 산출 기준이 달라집니다.</p>
+      <div class="yc-seg" role="radiogroup" aria-label="물건 종류"><label><input type="radio" name="kind" value="house" checked><span>주택</span></label><label><input type="radio" name="kind" value="shop"><span>상가</span></label></div>
       <label class="yc-chk" id="over85Row"><input type="checkbox" id="over85">전용면적 85㎡ 초과 <small>농어촌특별세 0.2%가 더해집니다</small></label>
+      <h2 style="margin-top:6px"><i>쓰임</i>임대 · 실거주</h2>
+      <p>임대는 수익률을, 실거주는 필요한 자기자금과 대출이자 부담을 계산합니다.</p>
+      <div class="yc-seg" role="radiogroup" aria-label="쓰임"><label><input type="radio" name="use" value="rent" checked><span>임대</span></label><label><input type="radio" name="use" value="live"><span>실거주</span></label></div>
       <p class="yc-hint" id="houseHint">주택 취득세는 1주택(기본세율) 기준으로 산출합니다. 보유 주택 수, 법인 취득, 조정대상지역 여부에 따라 더 높은 세율이 적용될 수 있으므로 확정 금액은 직접 수정하시기 바랍니다.</p>
     </div>
     <div class="yc-step">
-      <h2><i>STEP 1</i>입찰가·예상 임대 조건</h2>
-      <p>낙찰 후 예상되는 임대 조건을 입력합니다. 다수 호실은 합계 기준입니다.</p>
+      <h2><i>STEP 1</i><span id="s1t">입찰가·예상 시세·예상 임대 조건</span></h2>
+      <p id="s1p">입찰가와 예상 시세, 낙찰 후 예상되는 임대 조건을 입력합니다. 다수 호실은 합계 기준입니다.</p>
       <div class="yc-row">
         <div class="yc-f"><label for="price">입찰가(낙찰가)</label><div class="yc-in"><input id="price" inputmode="decimal" placeholder="50,000"><span>만 원</span></div><small data-k="price"></small></div>
-        <div class="yc-f"><label for="deposit">예상 임대보증금</label><div class="yc-in"><input id="deposit" inputmode="decimal" placeholder="3,000"><span>만 원</span></div><small data-k="deposit"></small></div>
-        <div class="yc-f"><label for="rent">예상 월 임대료 <span id="rentVat" style="font-weight:400;color:var(--sub)" hidden>(VAT 별도)</span></label><div class="yc-in"><input id="rent" inputmode="decimal" placeholder="150"><span>만 원</span></div><small data-k="rent"></small></div>
-        <div class="yc-f"><label for="vacancy">공실률</label><div class="yc-in"><input id="vacancy" inputmode="decimal" placeholder="0"><span>%</span></div><small>연 1개월 공실 시 약 8.3%</small></div>
+        <div class="yc-f"><label for="market">예상 시세</label><div class="yc-in"><input id="market" inputmode="decimal" placeholder="60,000"><span>만 원</span></div><small id="marketNote">매매로 살 때와 비교하는 기준 가격</small></div>
+        <div class="yc-f yc-rentonly"><label for="deposit">예상 임대보증금</label><div class="yc-in"><input id="deposit" inputmode="decimal" placeholder="3,000"><span>만 원</span></div><small data-k="deposit"></small></div>
+        <div class="yc-f yc-rentonly"><label for="rent">예상 월 임대료 <span id="rentVat" style="font-weight:400;color:var(--sub)" hidden>(VAT 별도)</span></label><div class="yc-in"><input id="rent" inputmode="decimal" placeholder="150"><span>만 원</span></div><small data-k="rent"></small></div>
+        <div class="yc-f yc-rentonly"><label for="vacancy">공실률</label><div class="yc-in"><input id="vacancy" inputmode="decimal" placeholder="0"><span>%</span></div><small>연 1개월 공실 시 약 8.3%</small></div>
       </div>
     </div>
     <div class="yc-step">
-      <h2><i>STEP 2</i>취득 부대비용·운영경비</h2>
+      <h2><i>STEP 2</i>경매로 살 때 비용</h2>
       <p>취득세 등은 입찰가 입력 시 법정 세율로 자동 산출되며, 확정 금액이 있으면 직접 수정할 수 있습니다.</p>
       <div class="yc-row">
         <div class="yc-f"><label for="tax">취득세 등 (농특세·지방교육세 포함)</label><div class="yc-in"><input id="tax" inputmode="decimal" placeholder="550"><span>만 원</span></div><small id="taxNote"></small><button type="button" class="yc-fill" data-fill="tax" hidden>자동 산출로 복원</button></div>
-        <div class="yc-f"><label for="etc">기타 취득비용 (명도비 등)</label><div class="yc-in"><input id="etc" inputmode="decimal" placeholder="300"><span>만 원</span></div><small>명도비(이사비·강제집행비), 법무사 보수, 인수 관리비 체납분, 수선비 등</small></div>
-        <div class="yc-f"><label for="opex">월 운영경비 (OPEX)</label><div class="yc-in"><input id="opex" inputmode="decimal" placeholder="10"><span>만 원</span></div><small>임대인 부담 관리비, 수선유지비, 재산세(월 환산) 등</small></div>
+        <div class="yc-f"><label for="reg">소유권이전비용</label><div class="yc-in"><input id="reg" inputmode="decimal" placeholder="150"><span>만 원</span></div><small>법무사 보수, 국민주택채권 할인, 인지·증지 등</small></div>
+        <div class="yc-f"><label for="evict">명도비</label><div class="yc-in"><input id="evict" inputmode="decimal" placeholder="300"><span>만 원</span></div><small>이사비, 강제집행비 등</small></div>
+        <div class="yc-f"><label for="assume">인수 금액</label><div class="yc-in"><input id="assume" inputmode="decimal" placeholder="0"><span>만 원</span></div><small>대항력 있는 임차인의 보증금, 체납 관리비 등 매수인이 떠안는 금액</small></div>
+        <div class="yc-f yc-rentonly"><label for="opex">월 운영경비 (OPEX)</label><div class="yc-in"><input id="opex" inputmode="decimal" placeholder="10"><span>만 원</span></div><small>임대인 부담 관리비, 수선유지비, 재산세(월 환산) 등</small></div>
       </div>
     </div>
     <div class="yc-step">
-      <h2><i>STEP 3</i>대출 조건</h2>
+      <h2><i>STEP 3</i>매매로 살 때 비용</h2>
+      <p>예상 시세로 매매하는 경우입니다. 취득세 등과 중개보수(상한요율)는 예상 시세 입력 시 자동 산출되며 직접 수정할 수 있습니다.</p>
+      <div class="yc-row">
+        <div class="yc-f"><label for="mTax">취득세 등 (농특세·지방교육세 포함)</label><div class="yc-in"><input id="mTax" inputmode="decimal" placeholder="660"><span>만 원</span></div><small id="mTaxNote"></small><button type="button" class="yc-fill" data-fill="mTax" hidden>자동 산출로 복원</button></div>
+        <div class="yc-f"><label for="mReg">소유권이전비용</label><div class="yc-in"><input id="mReg" inputmode="decimal" placeholder="150"><span>만 원</span></div><small>법무사 보수, 국민주택채권 할인, 인지·증지 등</small></div>
+        <div class="yc-f"><label for="mFee">중개보수</label><div class="yc-in"><input id="mFee" inputmode="decimal" placeholder="240"><span>만 원</span></div><small id="mFeeNote"></small><button type="button" class="yc-fill" data-fill="mFee" hidden>자동 산출로 복원</button></div>
+      </div>
+    </div>
+    <div class="yc-step">
+      <h2><i>STEP 4</i>대출 조건</h2>
       <p>만기일시상환(이자만 납입) 기준입니다. 무차입이면 비워 둡니다.</p>
       <div class="yc-row">
         <div class="yc-f"><label for="loan">대출금</label><div class="yc-in"><input id="loan" inputmode="decimal" placeholder="30,000"><span>만 원</span></div><small data-k="loan"></small></div>
@@ -68,7 +80,7 @@
     </div>
   </form>
   <aside class="yc-side" aria-live="polite">
-    <div class="yc-res">
+    <div class="yc-res" id="resRent">
       <h2>자기자본수익률 <span class="yc-en">(ROE, Return on Equity)</span> · 대출 반영, 세전 연</h2>
       <div class="yc-big" id="yEquity">–<small>%</small></div>
       <p class="yc-why" id="why">입찰가와 예상 월 임대료를 입력하면 산출됩니다.</p>
@@ -80,7 +92,24 @@
       </dl>
       <div class="yc-note" id="lever" hidden></div>
     </div>
-    <div class="yc-card">
+    <div class="yc-res" id="resLive" hidden>
+      <h2>필요 자기자금 <span class="yc-en">(총취득원가 − 대출금)</span></h2>
+      <div class="yc-big yc-bigw" id="lvEquity">–</div>
+      <p class="yc-why" id="lvWhy">입찰가를 입력하면 산출됩니다.</p>
+      <dl class="yc-tri">
+        <div><dt>총취득원가</dt><dd id="lvTotal">–</dd></div>
+        <div><dt>월 대출이자</dt><dd id="lvInt">–</dd></div>
+        <div><dt>시세 대비 입찰가</dt><dd id="lvRatio">–</dd></div>
+        <div><dt>매매 대비 추가 차익</dt><dd id="lvGain">–</dd></div>
+      </dl>
+    </div>
+    <div class="yc-card" id="vsCard" hidden>
+      <h3>매매로 살 때와 비교</h3>
+      <table><thead><tr><th>항목</th><th>매매 (예상 시세)</th><th>경매 (입찰가)</th></tr></thead><tbody id="vs"></tbody></table>
+      <p style="margin:10px 0 0;font-size:15px;font-weight:700;color:var(--navy)" id="vsGain"></p>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--sub)">매매는 예상 시세로 사는 경우입니다. 추가 차익 = 매매 총비용 − 경매 총비용. 예상 시세는 추정치입니다.</p>
+    </div>
+    <div class="yc-card" id="pnlCard">
       <h3>연간 수지 분석</h3>
       <table><tbody>
         <tr><td>가능총소득 (PGI)</td><td id="gross">–</td></tr>
@@ -93,7 +122,7 @@
     </div>
     <div class="yc-card" id="sensCard" hidden>
       <h3>입찰가 민감도 분석</h3>
-      <table><thead><tr><th>입찰가</th><th class="yc-eq">실투자금</th><th>월 세전현금흐름</th><th>ROE</th></tr></thead><tbody id="sens"></tbody></table>
+      <table><thead id="sensHead"></thead><tbody id="sens"></tbody></table>
       <p style="margin:10px 0 0;font-size:14px;color:var(--sub)" id="extra"></p>
       <p style="margin:6px 0 0;font-size:13px;color:var(--sub)" id="sensNote"></p>
     </div>
@@ -111,15 +140,18 @@
       <li><b>표면수익률(Gross Yield)</b> = 연 임대료 ÷ (입찰가 − 보증금). 취득 부대비용·공실·운영경비·이자를 반영하지 않아 가장 높게 산출됩니다.</li>
       <li><b>무차입 수익률(ROI)</b> = 순영업소득(NOI) ÷ (총취득원가 − 보증금). 차입이 없다고 가정한 자산 자체의 수익력입니다.</li>
       <li><b>자기자본수익률(ROE)</b> = 세전현금흐름(NOI − 대출이자) ÷ 실투자금(총취득원가 − 보증금 − 대출금). 차입 효과가 반영된 지표입니다.</li>
+      <li><b>총취득원가</b> = 입찰가 + 취득세 등 + 소유권이전비용 + 명도비 + 인수 금액. 실거주를 고르면 수익률 대신 필요 자기자금(총취득원가 − 대출금)과 월 대출이자를 보여 줍니다.</li>
     </ul></div>
-    <div><h3>레버리지 효과</h3><ul>
-      <li>무차입 수익률(ROI)이 대출금리를 웃돌면 정(+)의 레버리지로 ROE가 상승하고, 밑돌면 부(−)의 레버리지로 ROE가 하락합니다.</li>
-      <li>입찰가 민감도 분석에서 입찰가에 따른 실투자금과 ROE의 변화를 확인하시기 바랍니다. 변동금리 대출은 손익분기 금리도 함께 확인하시기 바랍니다.</li>
-      <li>원리금 분할상환 조건이면 실제 부채서비스액(DS)은 본 계산보다 큽니다.</li>
+    <div><h3>매매로 살 때와의 비교</h3><ul>
+      <li>매매는 예상 시세로 사는 경우로 계산합니다. 매매 총비용 = 예상 시세 + 취득세 등 + 소유권이전비용 + 중개보수.</li>
+      <li>경매 총비용 = 입찰가 + 취득세 등 + 소유권이전비용 + 명도비 + 인수 금액.</li>
+      <li><b>경매로 살 때 추가 차익</b> = 매매 총비용 − 경매 총비용. 음수이면 경매가 매매보다 더 드는 경우입니다.</li>
+      <li>예상 시세는 추정치입니다. 같은 단지·면적의 최근 실거래가와 현재 나와 있는 매물을 함께 확인하시기 바랍니다.</li>
+      <li>입찰가 민감도 분석에서 입찰가에 따른 추가 차익과 실투자금, ROE의 변화를 확인하시기 바랍니다.</li>
     </ul></div>
     <div><h3>경매에서 따로 확인할 사항</h3><ul>
-      <li>매각으로 소멸하지 않고 매수인이 인수하는 권리가 있는지, 대항력 있는 임차인의 보증금을 인수하게 되는지에 따라 실제 취득원가가 달라집니다. 인수 금액이 있으면 「기타 취득비용」에 더해 계산하시기 바랍니다.</li>
-      <li>명도가 끝날 때까지는 임대수입 없이 대출이자와 관리비가 발생할 수 있습니다. 명도 기간과 비용은 점유자와 사안에 따라 다릅니다.</li>
+      <li>매각으로 소멸하지 않고 매수인이 인수하는 권리가 있는지, 대항력 있는 임차인의 보증금을 인수하게 되는지에 따라 실제 취득원가가 달라집니다. 인수하는 금액은 「인수 금액」 칸에 입력하시기 바랍니다.</li>
+      <li>명도가 끝날 때까지는 입주하거나 임대하지 못한 채 대출이자와 관리비가 발생할 수 있습니다. 명도 기간과 비용은 점유자와 사안에 따라 다릅니다.</li>
       <li>체납 관리비는 공용부분에 해당하는 금액을 매수인이 부담하게 될 수 있습니다. 관리사무소에서 금액을 확인하시기 바랍니다.</li>
       <li>경락잔금대출의 한도와 금리는 금융기관·물건·차주에 따라 다르므로 입찰 전에 금융기관에 확인하시기 바랍니다.</li>
       <li>예상 임대료는 추정치입니다. 주변 임대 시세와 실제 계약 조건에 따라 달라집니다.</li>
@@ -129,7 +161,8 @@
       <li>임대소득에 대한 종합소득세·지방소득세, 건강보험료 변동.</li>
       <li>명도 기간과 임차인을 구하는 기간의 공실. 공실률 칸에 반영해 보시기 바랍니다.</li>
       <li>보유기간 중 자산가치 변동(자본이득·손실)과 처분 시 양도소득세.</li>
-      <li>임차인 교체 시 공실 기간, 임대차 중개보수, 원상복구·자본적 지출(CAPEX).</li>
+      <li>수리비, 임차인 교체 시 공실 기간, 임대차 중개보수, 원상복구·자본적 지출(CAPEX).</li>
+      <li>원리금 분할상환 조건이면 실제 상환액은 본 계산의 대출이자보다 큽니다.</li>
     </ul></div>
     <div><h3>입찰 전 확인 서류</h3><ul>
       <li>매각물건명세서: 매수인이 인수하는 권리, 임차인의 전입일·확정일자·배당요구 여부.</li>
@@ -140,7 +173,7 @@
       <li>서류를 보는 순서는 <a href="auction-analysis.html">권리분석 순서</a>와 <a href="auction-malso.html">말소기준권리</a>에 정리했습니다.</li>
     </ul></div>
   </div>
-  <p class="yc-disc"><b>본 계산 결과는 참고용입니다.</b> 입력값을 기준으로 한 세전 추정치이며, 실제 수익과 세금은 물건·권리관계·임대차 조건·대출 조건·취득자에 따라 달라집니다. 자동으로 계산되는 취득세 등은 상가·일반 건물이 4.6%(취득세 4%, 지방세법 제11조 제1항 제7호 나목 + 농어촌특별세 0.2%, 농어촌특별세법 제5조 제1항 제6호 + 지방교육세 0.4%, 지방세법 제151조 제1항 제1호)입니다. 주택은 취득세가 입찰가 6억 원 이하 1%, 6억 원 초과 9억 원 이하 (입찰가 × 2/3억 원 − 3)%, 9억 원 초과 3%(지방세법 제11조 제1항 제8호)이고, 여기에 지방교육세(취득세율의 10분의 1, 지방세법 제151조 제1항 제1호)를 더합니다. 전용면적이 국민주택 규모(85㎡, 수도권 밖 도시지역이 아닌 읍·면은 100㎡)를 넘는 주택은 농어촌특별세 0.2%를 더하고, 그 이하인 주택은 농어촌특별세를 더하지 않습니다(농어촌특별세법 제4조 제11호, 같은 법 시행령 제4조 제5항). 경매로 취득하는 경우도 대가를 지급하고 넘겨받는 취득(지방세법 제10조의3 제1항)으로 보아 같은 세율로 계산했습니다. 주택 취득세는 1주택(기본세율) 기준으로 산출했습니다. 보유 주택 수, 법인 취득, 조정대상지역 여부 등에 따라 중과세율(지방세법 제13조의2)이 적용될 수 있고 감면도 따로 있으니, 확정 금액은 직접 수정하거나 세무사에게 확인하시기 바랍니다. 2026년 12월 기준 법령입니다. 세금은 세무사, 대출은 금융기관, 권리관계는 법원 서류로 확인하신 뒤 결정하시기 바랍니다. 이 계산 결과는 투자 권유나 수익 보장이 아닙니다.</p>
+  <p class="yc-disc"><b>본 계산 결과는 참고용입니다.</b> 입력값을 기준으로 한 세전 추정치이며, 실제 수익과 세금은 물건·권리관계·임대차 조건·대출 조건·취득자에 따라 달라집니다. 자동으로 계산되는 취득세 등은 상가·일반 건물이 4.6%(취득세 4%, 지방세법 제11조 제1항 제7호 나목 + 농어촌특별세 0.2%, 농어촌특별세법 제5조 제1항 제6호 + 지방교육세 0.4%, 지방세법 제151조 제1항 제1호)입니다. 주택은 취득세가 취득가액 6억 원 이하 1%, 6억 원 초과 9억 원 이하 (취득가액 × 2/3억 원 − 3)%, 9억 원 초과 3%(지방세법 제11조 제1항 제8호)이고, 여기에 지방교육세(취득세율의 10분의 1, 지방세법 제151조 제1항 제1호)를 더합니다. 전용면적이 국민주택 규모(85㎡, 수도권 밖 도시지역이 아닌 읍·면은 100㎡)를 넘는 주택은 농어촌특별세 0.2%를 더하고, 그 이하인 주택은 농어촌특별세를 더하지 않습니다(농어촌특별세법 제4조 제11호, 같은 법 시행령 제4조 제5항). 경매로 취득하는 경우도 대가를 지급하고 넘겨받는 취득(지방세법 제10조의3 제1항)으로 보아 같은 세율로 계산했습니다. 주택 취득세는 1주택(기본세율) 기준으로 산출했습니다. 보유 주택 수, 법인 취득, 조정대상지역 여부 등에 따라 중과세율(지방세법 제13조의2)이 적용될 수 있고 감면도 따로 있으니, 확정 금액은 직접 수정하거나 세무사에게 확인하시기 바랍니다. 매매로 살 때의 중개보수는 상한요율로 계산했습니다. 주택은 거래금액 구간별 0.4~0.7%(2억 원 미만은 0.5~0.6%와 한도액, 공인중개사법 시행규칙 제20조 제1항·별표 1), 주택 외에는 0.9%(같은 조 제4항 제2호)이며, 실제 금액은 시·도 조례로 정한 한도 안에서 협의로 정합니다. 소유권이전비용은 정해진 요율이 없어 직접 입력한 금액을 씁니다. 2026년 12월 기준 법령입니다. 세금은 세무사, 대출은 금융기관, 권리관계는 법원 서류로 확인하신 뒤 결정하시기 바랍니다. 이 계산 결과는 투자 권유나 수익 보장이 아닙니다.</p>
 </div></section>
 <script>var YIELD_TAX_RATE = 4.6, YIELD_FEE_CAP = 0.9;
 function yieldCalc(inp) {
@@ -188,7 +221,17 @@ function auctionTax(kind, price, over85) {
   var edu = r3(acq * 0.5 * 0.2), rural = over85 ? 0.2 : 0;
   return { acq: acq, edu: edu, rural: rural, total: r3(acq + edu + rural) };
 }
-function auctionSens(inp, kind, over85, autoTax) {
+function brokerFee(kind, price) {
+  var p = Number(price); p = isFinite(p) && p > 0 ? p : 0;
+  var rate = 0.9, cap = 0;
+  if (kind === "house") {
+    if (p < 5000) { rate = 0.6; cap = 25; } else if (p < 20000) { rate = 0.5; cap = 80; }
+    else if (p < 90000) rate = 0.4; else if (p < 120000) rate = 0.5; else if (p < 150000) rate = 0.6; else rate = 0.7;
+  }
+  var amt = p * rate / 100; if (cap && amt > cap) amt = cap;
+  return { rate: rate, cap: cap, amount: amt };
+}
+function auctionSens(inp, kind, over85, autoTax, mTotal) {
   var calc = typeof yieldCalc !== "undefined" ? yieldCalc : require("./수익률_계산.js").yieldCalc;
   var base = Number(inp.price), out = [];
   if (!(base > 0)) return out;
@@ -198,18 +241,16 @@ function auctionSens(inp, kind, over85, autoTax) {
     o.price = p; o.fee = 0;
     if (autoTax) o.tax = Math.round(p * auctionTax(kind, p, over85).total / 100);
     var r = calc(o);
-    out.push({ d: d, price: p, tax: o.tax, equity: r.equity, cashM: r.cashM, yEquity: r.yEquity });
+    out.push({ d: d, price: p, tax: o.tax, total: r.total, equity: r.equity, cashM: r.cashM, yEquity: r.yEquity, gain: mTotal > 0 ? mTotal - r.total : null });
   });
   return out;
 }
-if (typeof module !== "undefined") { module.exports = auctionTax; module.exports.auctionSens = auctionSens; }</script>
+if (typeof module !== "undefined") { module.exports = auctionTax; module.exports.auctionSens = auctionSens; module.exports.brokerFee = brokerFee; }</script>
 <script>(function () {
-  var ids = ["price", "deposit", "rent", "vacancy", "tax", "etc", "opex", "loan", "rate"];
-  var money = ["price", "deposit", "rent", "tax", "etc", "opex", "loan"];
+  var money = ["price", "market", "deposit", "rent", "tax", "reg", "evict", "assume", "opex", "mTax", "mReg", "mFee", "loan"];
   function $(id) { return document.getElementById(id); }
   function num(id) { var v = parseFloat(String($(id).value).replace(/,/g, "")); return isFinite(v) ? v : 0; }
   function comma(n) { return Math.round(n).toLocaleString("ko-KR"); }
-  // 만 원 단위를 「12억 3,000만 원」처럼 읽기 쉽게
   function won(n) {
     var neg = n < 0; n = Math.round(Math.abs(n));
     var eok = Math.floor(n / 10000), man = n % 10000;
@@ -217,50 +258,110 @@ if (typeof module !== "undefined") { module.exports = auctionTax; module.exports
     return (neg ? "−" : "") + s + " 원";
   }
   function pct(v) { return v === null ? "–" : v.toFixed(2) + "%"; }
+  function pc(v) { return String(Math.round(v * 1000) / 1000); }
   function set(id, txt, neg) { var e = $(id); e.textContent = txt; e.classList.toggle("neg", !!neg); }
+  function radio(name, def) { var c = document.querySelector('input[name="' + name + '"]:checked'); return c ? c.value : def; }
+  function kind() { return radio("kind", "house"); }
+  function live() { return radio("use", "rent") === "live"; }
+  function over85() { return kind() === "house" && $("over85").checked; }
+  var AUTO = { tax: true, mTax: true, mFee: true };
+  // 자동 산출: 취득세 등(경매는 입찰가, 매매는 예상 시세 기준)과 매매 중개보수 상한. 손으로 고치면 그 값을 쓰고, 단추로 자동 계산에 되돌린다.
+  function taxLabel(t, p, base) {
+    return kind() !== "house" ? base + " × 4.6% (취득세 4% + 농어촌특별세 0.2% + 지방교육세 0.4%)"
+      : p > 0 ? base + " × " + pc(t.total) + "% (취득세 " + pc(t.acq) + "% + 지방교육세 " + pc(t.edu) + "%" + (t.rural ? " + 농어촌특별세 " + pc(t.rural) + "%" : "") + ") · 1주택 기준"
+      : base + "에 따라 취득세 1~3%에 지방교육세를 더해 산출 · 1주택 기준";
+  }
+  function manual(id) { return "직접 입력" + (num(id) > 0 ? " · " + won(num(id)) : ""); }
+  function auto() {
+    var p = num("price"), m = num("market"), house = kind() === "house", lv = live();
+    $("over85Row").hidden = !house; $("houseHint").hidden = !house; $("rentVat").hidden = house;
+    [].forEach.call(document.querySelectorAll(".yc-rentonly"), function (e) { e.hidden = lv; });
+    $("s1t").textContent = lv ? "입찰가·예상 시세" : "입찰가·예상 시세·예상 임대 조건";
+    $("s1p").textContent = lv ? "입찰가와 예상 시세를 입력합니다." : "입찰가와 예상 시세, 낙찰 후 예상되는 임대 조건을 입력합니다. 다수 호실은 합계 기준입니다.";
+    var t = auctionTax(kind(), p, over85()), mt = auctionTax(kind(), m, over85()), bf = brokerFee(kind(), m);
+    if (AUTO.tax) $("tax").value = p > 0 ? comma(p * t.total / 100) : "";
+    if (AUTO.mTax) $("mTax").value = m > 0 ? comma(m * mt.total / 100) : "";
+    if (AUTO.mFee) $("mFee").value = m > 0 ? comma(bf.amount) : "";
+    $("taxNote").textContent = AUTO.tax ? taxLabel(t, p, "입찰가") : manual("tax");
+    $("mTaxNote").textContent = AUTO.mTax ? taxLabel(mt, m, "예상 시세") : manual("mTax");
+    $("mFeeNote").textContent = !AUTO.mFee ? manual("mFee")
+      : m > 0 ? "예상 시세 × " + pc(bf.rate) + "%" + (bf.cap ? " (한도 " + bf.cap + "만 원)" : "") + " · 상한요율, 범위 내 협의"
+      : house ? "예상 시세 구간별 상한요율 0.4~0.7%, 범위 내 협의" : "예상 시세 × 0.9% · 상한요율, 범위 내 협의";
+    Object.keys(AUTO).forEach(function (k) { document.querySelector('[data-fill="' + k + '"]').hidden = AUTO[k]; });
+  }
   function run() {
-    var inp = {}; ids.forEach(function (k) { inp[k] = num(k); });
-    inp.fee = 0; var r = yieldCalc(inp), has = inp.price > 0 && inp.rent > 0;
-    // 입력 아래 한글 금액
-    document.querySelectorAll("small[data-k]").forEach(function (s) { var v = num(s.dataset.k); s.textContent = v >= 10000 ? won(v) : ""; });
-    $("ltv").textContent = r.ltv !== null && inp.loan > 0 ? "LTV " + r.ltv.toFixed(1) + "%" : "";
-    $("yEquity").innerHTML = (has && r.yEquity !== null ? r.yEquity.toFixed(2) : "–") + "<small>%</small>";
-    $("yEquity").classList.toggle("neg", false);
-    var why = "입찰가와 예상 월 임대료를 입력하면 산출됩니다.";
-    if (has) {
-      if (r.equity <= 0) why = "보증금과 대출금 합계가 총취득원가 이상이어서 실투자금이 0 이하입니다. ROE는 산출하지 않습니다.";
-      else if (r.cash < 0) why = "대출이자와 운영경비가 임대수입을 초과해 연 " + won(-r.cash) + "의 현금 부족이 발생합니다.";
-      else why = "실투자금 " + won(r.equity) + " · 연 세전현금흐름 " + won(r.cash) + (r.payback ? " · 투자금 회수기간 약 " + r.payback.toFixed(1) + "년" : "");
+    var lv = live(), m = num("market");
+    var inp = { price: num("price"), deposit: lv ? 0 : num("deposit"), rent: lv ? 0 : num("rent"), vacancy: lv ? 0 : num("vacancy"),
+      tax: num("tax"), fee: 0, etc: num("reg") + num("evict") + num("assume"), opex: lv ? 0 : num("opex"), loan: num("loan"), rate: num("rate") };
+    var r = yieldCalc(inp), hasP = inp.price > 0, has = lv ? hasP : hasP && inp.rent > 0;
+    var mTotal = m > 0 ? m + num("mTax") + num("mReg") + num("mFee") : null;
+    var gain = mTotal !== null && hasP ? mTotal - r.total : null;
+    [].forEach.call(document.querySelectorAll("small[data-k]"), function (s) { var v = num(s.dataset.k); s.textContent = v >= 10000 ? won(v) : ""; });
+    $("ltv").textContent = r.ltv !== null && inp.loan > 0 ? "입찰가 대비 LTV " + r.ltv.toFixed(1) + "%" : "";
+    var ratio = m > 0 && hasP ? inp.price / m * 100 : null;
+    $("marketNote").textContent = m > 0 ? (m >= 10000 ? won(m) : "") + (ratio !== null ? (m >= 10000 ? " · " : "") + "입찰가는 예상 시세의 " + ratio.toFixed(1) + "%" + (m !== inp.price ? " (시세보다 " + won(Math.abs(m - inp.price)) + (m > inp.price ? " 낮음)" : " 높음)") : "") : "") : "매매로 살 때와 비교하는 기준 가격";
+    $("resRent").hidden = lv; $("resLive").hidden = !lv; $("pnlCard").hidden = lv;
+    if (!lv) {
+      $("yEquity").innerHTML = (has && r.yEquity !== null ? r.yEquity.toFixed(2) : "–") + "<small>%</small>";
+      var why = "입찰가와 예상 월 임대료를 입력하면 산출됩니다.";
+      if (has) {
+        if (r.equity <= 0) why = "보증금과 대출금 합계가 총취득원가 이상이어서 실투자금이 0 이하입니다. ROE는 산출하지 않습니다.";
+        else if (r.cash < 0) why = "대출이자와 운영경비가 임대수입을 초과해 연 " + won(-r.cash) + "의 현금 부족이 발생합니다.";
+        else why = "실투자금 " + won(r.equity) + " · 연 세전현금흐름 " + won(r.cash) + (r.payback ? " · 투자금 회수기간 약 " + r.payback.toFixed(1) + "년" : "");
+      }
+      $("why").textContent = why;
+      set("yAd", has ? pct(r.yAd) : "–");
+      set("yAsset", has ? pct(r.yAsset) : "–");
+      set("equity", has ? won(r.equity) : "–", has && r.equity <= 0);
+      set("cashM", has ? won(r.cashM) : "–", has && r.cashM < 0);
+      var lever = $("lever"); lever.hidden = !(has && r.lever);
+      if (has && r.lever) {
+        lever.className = "yc-note" + (r.lever === "down" ? " warn" : "");
+        lever.textContent = r.lever === "up" ? "정(+)의 레버리지: 무차입 수익률 " + pct(r.yAsset) + " > 대출금리 " + inp.rate + "%. 차입이 ROE를 높입니다."
+          : r.lever === "down" ? "부(−)의 레버리지: 대출금리 " + inp.rate + "% > 무차입 수익률 " + pct(r.yAsset) + ". 차입이 ROE를 낮춥니다."
+          : "중립 레버리지: 무차입 수익률과 대출금리가 같아 차입이 ROE에 영향을 주지 않습니다.";
+      }
+      set("gross", has ? won(r.gross) : "–");
+      set("vacLoss", has ? (r.gross - r.eff > 0 ? "−" : "") + won(r.gross - r.eff) : "–");
+      set("opexY", has ? (r.opexY > 0 ? "−" : "") + won(r.opexY) : "–");
+      set("noi", has ? won(r.noi) : "–", has && r.noi < 0);
+      set("interest", has ? (r.interest > 0 ? "−" : "") + won(r.interest) : "–");
+      set("cash", has ? won(r.cash) : "–", has && r.cash < 0);
+    } else {
+      set("lvEquity", has ? won(r.equity) : "–", has && r.equity < 0);
+      $("lvWhy").textContent = !has ? "입찰가를 입력하면 산출됩니다."
+        : "총취득원가 " + won(r.total) + (inp.loan > 0 ? " − 대출금 " + won(inp.loan) : "") + (inp.loan > 0 && inp.rate > 0 ? " · 연 대출이자 " + won(r.interest) : "");
+      set("lvTotal", has ? won(r.total) : "–");
+      set("lvInt", has && inp.loan > 0 && inp.rate > 0 ? won(r.interest / 12) : "–");
+      set("lvRatio", ratio !== null ? ratio.toFixed(1) + "%" : "–");
+      set("lvGain", gain !== null ? won(gain) : "–", gain !== null && gain < 0);
     }
-    $("why").textContent = why;
-    set("yAd", has ? pct(r.yAd) : "–");
-    set("yAsset", has ? pct(r.yAsset) : "–");
-    set("equity", has ? won(r.equity) : "–", has && r.equity <= 0);
-    set("cashM", has ? won(r.cashM) : "–", has && r.cashM < 0);
-    var lv = $("lever"); lv.hidden = !(has && r.lever);
-    if (has && r.lever) {
-      lv.className = "yc-note" + (r.lever === "down" ? " warn" : "");
-      lv.textContent = r.lever === "up" ? "정(+)의 레버리지: 무차입 수익률 " + pct(r.yAsset) + " > 대출금리 " + inp.rate + "%. 차입이 ROE를 높입니다."
-        : r.lever === "down" ? "부(−)의 레버리지: 대출금리 " + inp.rate + "% > 무차입 수익률 " + pct(r.yAsset) + ". 차입이 ROE를 낮춥니다."
-        : "중립 레버리지: 무차입 수익률과 대출금리가 같아 차입이 ROE에 영향을 주지 않습니다.";
+    // 매매로 살 때와 비교
+    var vc = $("vsCard"); vc.hidden = gain === null;
+    if (gain !== null) {
+      var row = function (name, a, b, cls) { return "<tr" + (cls ? ' class="' + cls + '"' : "") + "><td>" + name + "</td><td>" + (a === null ? "–" : won(a)) + "</td><td>" + (b === null ? "–" : won(b)) + "</td></tr>"; };
+      $("vs").innerHTML = row("가격", m, inp.price) + row("취득세 등", num("mTax"), inp.tax) + row("소유권이전비용", num("mReg"), num("reg")) + row("중개보수", num("mFee"), null)
+        + row("명도비", null, num("evict")) + row("인수 금액", null, num("assume")) + row("총비용", mTotal, r.total, "yc-sum");
+      var g = $("vsGain");
+      g.textContent = gain >= 0 ? "경매로 살 때 추가 차익 " + won(gain) : "경매가 매매보다 " + won(-gain) + " 더 듭니다";
+      g.classList.toggle("neg", gain < 0);
     }
-    set("gross", has ? won(r.gross) : "–");
-    set("vacLoss", has ? (r.gross - r.eff > 0 ? "−" : "") + won(r.gross - r.eff) : "–");
-    set("opexY", has ? (r.opexY > 0 ? "−" : "") + won(r.opexY) : "–");
-    set("noi", has ? won(r.noi) : "–", has && r.noi < 0);
-    set("interest", has ? (r.interest > 0 ? "−" : "") + won(r.interest) : "–");
-    set("cash", has ? won(r.cash) : "–", has && r.cash < 0);
-    var ps = has ? auctionSens(inp, kind(), kind() === "house" && $("over85").checked, autoOn) : [];
+    // 입찰가 민감도
+    var ps = has ? auctionSens(inp, kind(), over85(), AUTO.tax, mTotal) : [];
     var sc = $("sensCard"); sc.hidden = !ps.length;
     if (ps.length) {
+      $("sensHead").innerHTML = "<tr><th>입찰가</th>" + (lv ? "<th>필요 자기자금</th>" : '<th class="yc-eq">실투자금</th>') + "<th>매매 대비 차익</th>" + (lv ? "" : "<th>ROE</th>") + "</tr>";
       $("sens").innerHTML = ps.map(function (s) {
-        return "<tr" + (s.d === 0 ? ' class="now"' : "") + "><td>" + won(s.price) + (s.d === 0 ? " (현재)" : "") + '</td><td class="yc-eq' + (s.equity <= 0 ? " neg" : "") + '">' + won(s.equity) + "</td><td" + (s.cashM < 0 ? ' class="neg"' : "") + ">" + won(s.cashM) + "</td><td" + (s.yEquity !== null && s.yEquity < 0 ? ' class="neg"' : "") + ">" + pct(s.yEquity) + "</td></tr>";
+        return "<tr" + (s.d === 0 ? ' class="now"' : "") + "><td>" + won(s.price) + (s.d === 0 ? " (현재)" : "") + "</td>"
+          + "<td class=\"" + (lv ? "" : "yc-eq") + (s.equity <= 0 ? " neg" : "") + "\">" + won(s.equity) + "</td>"
+          + "<td" + (s.gain !== null && s.gain < 0 ? ' class="neg"' : "") + ">" + (s.gain === null ? "–" : won(s.gain)) + "</td>"
+          + (lv ? "" : "<td" + (s.yEquity !== null && s.yEquity < 0 ? ' class="neg"' : "") + ">" + pct(s.yEquity) + "</td>") + "</tr>";
       }).join("");
-      $("sensNote").textContent = autoOn ? "입찰가만 1,000만 원씩 달리한 값입니다. 대출금은 고정, 취득세 등은 입찰가에 따라 다시 산출합니다." : "입찰가만 1,000만 원씩 달리한 값입니다. 대출금과 직접 입력한 취득세 등은 고정입니다.";
       var ex = [];
-      if (r.breakRate !== null) ex.push("손익분기 금리 " + r.breakRate.toFixed(2) + "%");
-      if (r.cover !== null) ex.push("이자보상배율(NOI ÷ 대출이자) " + r.cover.toFixed(2) + "배");
+      if (!lv && r.breakRate !== null) ex.push("손익분기 금리 " + r.breakRate.toFixed(2) + "%");
+      if (!lv && r.cover !== null) ex.push("이자보상배율(NOI ÷ 대출이자) " + r.cover.toFixed(2) + "배");
       $("extra").textContent = ex.join(" · ");
+      $("sensNote").textContent = "입찰가만 1,000만 원씩 달리한 값입니다. " + (AUTO.tax ? "대출금은 고정, 취득세 등은 입찰가에 따라 다시 산출합니다." : "대출금과 직접 입력한 취득세 등은 고정입니다.") + (mTotal === null ? " 예상 시세를 입력하면 매매 대비 차익이 나옵니다." : "");
     }
   }
   // 금액 칸은 치는 대로 쉼표
@@ -270,24 +371,13 @@ if (typeof module !== "undefined") { module.exports = auctionTax; module.exports
       this.value = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (p.length > 1 ? "." + p[1] : "");
     });
   });
-  // 취득세 등: 입찰가를 넣으면 물건 종류에 맞는 세율로 자동 계산. 손으로 고치면 그 값을 쓰고, 단추로 자동 계산에 되돌린다.
-  var autoOn = true;
-  function kind() { var c = document.querySelector('input[name="kind"]:checked'); return c ? c.value : "house"; }
-  function pc(v) { return String(Math.round(v * 1000) / 1000); }
-  function auto() {
-    var p = num("price"), house = kind() === "house", t = auctionTax(kind(), p, house && $("over85").checked);
-    $("over85Row").hidden = !house; $("houseHint").hidden = !house; $("rentVat").hidden = house;
-    if (autoOn) $("tax").value = p > 0 ? comma(p * t.total / 100) : "";
-    var label = !house ? "입찰가 × 4.6% (취득세 4% + 농어촌특별세 0.2% + 지방교육세 0.4%)"
-      : p > 0 ? "입찰가 × " + pc(t.total) + "% (취득세 " + pc(t.acq) + "% + 지방교육세 " + pc(t.edu) + "%" + (t.rural ? " + 농어촌특별세 " + pc(t.rural) + "%" : "") + ") · 1주택 기준"
-      : "입찰가에 따라 취득세 1~3%에 지방교육세를 더해 산출 · 1주택 기준";
-    $("taxNote").textContent = autoOn ? label : "직접 입력" + (num("tax") > 0 ? " · " + won(num("tax")) : "");
-    document.querySelector('[data-fill="tax"]').hidden = autoOn;
-  }
-  $("tax").addEventListener("input", function () { autoOn = false; });
-  document.querySelector('[data-fill="tax"]').addEventListener("click", function () { autoOn = true; auto(); run(); });
+  Object.keys(AUTO).forEach(function (k) {
+    $(k).addEventListener("input", function () { AUTO[k] = false; });
+    document.querySelector('[data-fill="' + k + '"]').addEventListener("click", function () { AUTO[k] = true; auto(); run(); });
+  });
   $("f").addEventListener("input", function () { auto(); run(); });
-  $("reset").addEventListener("click", function () { $("f").reset(); autoOn = true; auto(); run(); });
+  $("f").addEventListener("change", function () { auto(); run(); });
+  $("reset").addEventListener("click", function () { $("f").reset(); AUTO.tax = AUTO.mTax = AUTO.mFee = true; auto(); run(); });
   auto(); run();
 })();</script>
 <section class="contact" id="contact" aria-labelledby="contactH"><div class="wrap">

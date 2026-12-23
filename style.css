@@ -1096,3 +1096,9 @@ body:has(.yc) .float{display:none}
 #sens td:first-child{white-space:nowrap}
 .yc-eq+td,.yc-eq{font-size:14px}
 @media (max-width:520px){.yc .yc-eq{display:none}}
+/* 경매 계산기 2차(26.12.23 대표): 실거주 결과의 큰 금액, 임대 전용 칸 숨김, 비교 표 */
+.yc-big.yc-bigw{font-size:34px}
+.yc-rentonly[hidden],#resRent[hidden],#resLive[hidden]{display:none}
+#vs td:first-child,#vsCard thead th:first-child{white-space:nowrap}
+#vsGain.neg{color:var(--up)}
+@media (max-width:520px){.yc-big.yc-bigw{font-size:30px}#vsCard table{font-size:13.5px}}
