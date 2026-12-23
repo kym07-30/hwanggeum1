@@ -1102,3 +1102,5 @@ body:has(.yc) .float{display:none}
 #vs td:first-child,#vsCard thead th:first-child{white-space:nowrap}
 #vsGain.neg{color:var(--up)}
 @media (max-width:520px){.yc-big.yc-bigw{font-size:30px}#vsCard table{font-size:13.5px}}
+/* 경매 계산기 STEP 1: 감정가를 첫 줄에 혼자, 둘째 줄에 예상 시세·입찰가(대표 26.12.23) */
+.yc-f:has(#market){grid-column:1}
