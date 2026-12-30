@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>대출 이자 계산기 — 원리금균등·원금균등·만기일시 월 상환액 비교 | 황금1번지공인중개사사무소</title>
+<meta name="description" content="대출금·금리·기간을 넣으면 원리금균등, 원금균등, 만기일시 상환의 월 납입액과 총 이자를 나란히 비교하고, 금리가 달라질 때의 월 상환액도 함께 보여 줍니다.">
+<link rel="canonical" href="https://www.xn--1-ss6e479a00m52o.com/loan-calc.html"><meta property="og:url" content="https://www.황금1번지.com/loan-calc.html">
+<meta name="google-site-verification" content="3qj2hRML3I3zRn9wks-of-dg1LaILDPDzzEUiv7voqY"><meta name="naver-site-verification" content="eb12f06abc9cf90d998be09a46efa75be03910a5">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="황금1번지공인중개사사무소">
+<meta property="og:title" content="대출 이자 계산기 — 원리금균등·원금균등·만기일시 월 상환액 비교 | 황금1번지공인중개사사무소"><meta property="og:description" content="대출금·금리·기간을 넣으면 원리금균등, 원금균등, 만기일시 상환의 월 납입액과 총 이자를 나란히 비교하고, 금리가 달라질 때의 월 상환액도 함께 보여 줍니다.">
+<meta property="og:image" content="https://www.xn--1-ss6e479a00m52o.com/img/og-2.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#18332F">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"RealEstateAgent","name":"황금1번지공인중개사사무소","alternateName":"황금1번지 부동산","telephone":"+82-31-263-6400","address":{"@type":"PostalAddress","addressCountry":"KR","addressRegion":"경기도","addressLocality":"용인시 수지구","streetAddress":"진산로 96, 상가1동 107호"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"20:00"}],"areaServed":["용인시 수지구","풍덕천동","진산마을","수지구청역 일대","대한민국"],"founder":{"@type":"Person","name":"김영민","jobTitle":"개업공인중개사","@id":"https://www.xn--1-ss6e479a00m52o.com/#ceo"},"identifier":{"@type":"PropertyValue","name":"중개사무소 등록번호","value":"41465-2026-00009"},"sameAs":["https://blog.naver.com/ymh_realty","https://www.youtube.com/@%EC%98%81%EB%AF%BC%ED%95%9C%EB%B6%80%EB%8F%99%EC%82%B0TV-ym","https://www.threads.com/@ymh_realty","https://www.instagram.com/ymh_realty/","https://m.place.naver.com/place/20978343/home","https://place.map.kakao.com/454129257","https://www.google.com/maps?cid=10703423927326257902"],"hasMap":"https://m.place.naver.com/place/20978343/home","email":"ymh_realty@naver.com","knowsAbout":["용인시 수지구 아파트 매매·전세·월세 중개","수지구청역 아파트","토지거래허가","부동산 경매 상담","시행부지 검토","진산마을 삼성5차","진산마을 삼성6차","진산마을 삼성7차","수지 진산마을 푸르지오","진산마을 성원상떼빌"],"geo":{"@type":"GeoCoordinates","latitude":37.31941,"longitude":127.09739},"@id":"https://www.xn--1-ss6e479a00m52o.com/#office","url":"https://www.xn--1-ss6e479a00m52o.com/","image":"https://www.xn--1-ss6e479a00m52o.com/img/office-front.jpg","logo":"https://www.xn--1-ss6e479a00m52o.com/img/icon-192.png"}</script>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.xn--1-ss6e479a00m52o.com/#website","url":"https://www.xn--1-ss6e479a00m52o.com/","name":"황금1번지공인중개사사무소","alternateName":"황금1번지 부동산","inLanguage":"ko-KR","publisher":{"@id":"https://www.xn--1-ss6e479a00m52o.com/#office"}},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"처음","item":"https://www.xn--1-ss6e479a00m52o.com/"},{"@type":"ListItem","position":2,"name":"아파트 중개","item":"https://www.xn--1-ss6e479a00m52o.com/apartment.html"},{"@type":"ListItem","position":3,"name":"대출 이자 계산기","item":"https://www.xn--1-ss6e479a00m52o.com/loan-calc.html"}]}]</script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="top"><div class="wrap"><span class="addr">경기도 용인시 수지구 진산로 96 · 진산마을 삼성5차 상가1동 107호</span><span>화~토 오전 9시 ~ 저녁 8시 · <a href="tel:0312636400">031-263-6400</a></span></div></div>
+<header class="head"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/logo-88.png" width="38" height="38" alt="">황금1번지공인중개사사무소</a>
+  <nav class="nav" aria-label="주요 메뉴"><a href="market.html">수지구 시장</a><a href="apartment.html" aria-current="page">아파트 중개</a><a href="auction.html">경매</a><a href="land-career.html">시행부지</a><a href="library.html">자료실</a><a href="about.html">사무소 소개</a></nav>
+  <a class="cta" href="#contact">상담 신청</a>
+</div></header>
+<main id="main">
+<div class="page-head"><div class="wrap"><p class="crumb"><a href="index.html">처음</a> › <a href="apartment.html">아파트 중개</a> › 대출 이자 계산기</p><h1>대출 이자 계산기</h1><p class="lead"><span class="snt">매달 얼마를 내게 되는지 먼저 봅니다.</span> <span class="snt">같은 대출도 갚는 방식에 따라 월 납입액과 총 이자가 달라집니다.</span></p></div></div><section class="yc cx"><div class="wrap yc-grid"><form id="f" autocomplete="off" onsubmit="return false"><div class="yc-step"><h2>대출 조건</h2><p>금리가 기간 내내 같다고 보고 계산합니다. 거치 기간은 넣지 않았습니다.</p><div class="yc-row"><div class="yc-f"><label for="amount">대출금</label><div class="yc-in"><input id="amount" inputmode="decimal" value="40,000"><span>만 원</span></div><small data-k="amount"></small></div><div class="yc-f"><label for="rate">금리 (연)</label><div class="yc-in"><input id="rate" inputmode="decimal" value="4.5"><span>%</span></div><small>은행에서 안내받은 금리를 넣습니다.</small></div><div class="yc-f"><label for="years">기간</label><div class="yc-in"><input id="years" inputmode="decimal" value="30"><span>년</span></div><small>주택담보대출은 보통 30~40년입니다.</small></div></div></div><p class="cx-ex">처음 들어 있는 숫자는 예시입니다. 고쳐 쓰시면 바로 다시 계산됩니다. 적은 숫자는 저장하거나 보내지 않습니다.</p></form><aside class="yc-side" aria-live="polite"><div class="yc-res"><div class="cx-top"><h2>매달 내는 돈 (원리금균등)</h2><div class="yc-big yc-bigw" id="total">–</div><p class="yc-why" id="why">대출금·금리·기간을 넣으면 계산됩니다.</p></div><div class="cx-sub"><dl class="yc-tri"><div><dt>총 이자</dt><dd id="oInt">–</dd></div><div><dt>원금 + 이자</dt><dd id="oAll">–</dd></div><div><dt>원금균등 첫 달</dt><dd id="oPrin">–</dd></div><div><dt>만기일시 월 이자</dt><dd id="oBul">–</dd></div></dl></div></div><div class="yc-card"><h3>상환 방식 비교</h3><table><thead><tr><th>방식</th><th>월 납입액</th><th>총 이자</th></tr></thead><tbody><tr><td>원리금균등</td><td id="m1">–</td><td id="i1">–</td></tr><tr><td>원금균등</td><td id="m2">–</td><td id="i2">–</td></tr><tr><td>만기일시</td><td id="m3">–</td><td id="i3">–</td></tr></tbody></table></div>
+<div class="yc-card" id="sensCard" hidden><h3>금리가 달라지면 (원리금균등)</h3><table><thead><tr><th>금리</th><th>월 납입액</th><th>총 이자</th></tr></thead><tbody id="sens"></tbody></table></div><div class="yc-acts"><button type="button" class="yc-btn" id="reset">예시 값으로</button><button type="button" class="yc-btn" id="clear">모두 지우기</button><button type="button" class="yc-btn" onclick="window.print()">인쇄·PDF</button><a class="yc-btn yc-go yc-tel" href="tel:0312636400">상담 031-263-6400</a></div></aside></div></section>
+<section class="tint yc yc-read"><div class="wrap"><h2>계산 기준과 유의사항</h2><div class="yc-cols"><div><h3>상환 방식</h3><ul><li><b>원리금균등</b>: 원금과 이자를 더한 금액을 매달 같게 냅니다. 처음에는 이자 비중이 크고 뒤로 갈수록 원금 비중이 커집니다.</li><li><b>원금균등</b>: 원금을 매달 같은 금액으로 나눠 갚습니다. 첫 달 납입액이 가장 크고 달마다 줄어들며, 총 이자는 원리금균등보다 적습니다.</li><li><b>만기일시</b>: 기간 동안 이자만 내고 만기에 원금을 한 번에 갚습니다. 월 납입액은 가장 작지만 총 이자는 가장 큽니다.</li></ul></div><div><h3>넣지 않은 것</h3><ul><li>대출 한도. DSR·LTV 기준은 규제와 은행, 소득에 따라 달라 이 계산기로는 알 수 없습니다.</li><li>변동금리의 금리 변동, 거치 기간, 중도상환수수료, 우대금리 조건.</li><li>대출 실행 때의 인지세와 보증료.</li></ul></div><div><h3>계약 전에</h3><ul><li>금리는 잔금일(대출 실행일) 기준으로 확정됩니다. 계약 전에 한도와 금리를 먼저 확인하고 그 범위에서 가격대를 정합니다.</li><li>같은 조건이라도 금융사마다 심사 결과가 달라 두세 곳에 문의하시는 것이 좋습니다.</li><li>매매가에 맞춘 취득세와 등기 비용은 <a href="buy-cost-calc.html">매수 비용 계산기</a>에서 볼 수 있습니다.</li></ul></div></div><p class="yc-disc"><b>본 계산 결과는 참고용입니다.</b> 금리가 기간 내내 같다고 가정한 어림값이며, 실제 납입액은 금융사의 이자 계산 방식(일수 계산, 끝수 처리)에 따라 조금 다를 수 있습니다. 대출 가능 여부와 한도·금리는 각 금융사의 심사로 정해집니다. 이 계산 결과는 대출 권유나 승인 보장이 아닙니다.</p></div></section><section class="yc"><div class="wrap"><h2 class="cx-h">다른 계산기</h2><div class="cx-more"><a href="buy-cost-calc.html"><b>매수 비용 계산기</b><span>집값 외에 드는 취득세·중개보수·등기 비용</span></a><a href="rent-calc.html"><b>전월세 계산기</b><span>전환율·갱신 5% 상한·중개보수</span></a><a href="auction-bid-calc.html"><b>경매 입찰보증금 계산기</b><span>유찰 횟수별 최저매각가격과 보증금</span></a><a href="moving-date.html"><b>손 없는 날·잔금일 계산</b><span>이사 날짜와 남은 날</span></a><a href="auction-yield-calc.html"><b>경매 수익률 계산기</b><span>입찰가·임대료·대출 조건으로 보는 수익률</span></a><a href="yield-calc.html"><b>상가 수익률 계산기</b><span>표면수익률·ROI·ROE</span></a></div></div></section>
+<script>var CX_BASE_RATE = 3.25, CX_BASE_RATE_DATE = "2026.11.26", CX_REG_FEE = 1.8;
+function cxN(v) { v = Number(v); return isFinite(v) && v > 0 ? v : 0; }
+function cxStamp(price) { var p = cxN(price); return p <= 10000 ? 0 : p <= 100000 ? 15 : 35; }
+function cxBond(std, metro) {
+  var s = cxN(std), r = 0;
+  if (s >= 60000) r = metro ? 31 : 26; else if (s >= 26000) r = metro ? 26 : 21; else if (s >= 16000) r = metro ? 23 : 18;
+  else if (s >= 10000) r = metro ? 21 : 16; else if (s >= 5000) r = metro ? 19 : 14; else if (s >= 2000) r = 13;
+  return { rate: r, amount: Math.floor(s * r / 1000 + 0.5) };
+}
+function cxBuy(inp) {
+  var AT = typeof auctionTax !== "undefined" ? auctionTax : require("./경매수익률_계산.js");
+  var BF = typeof brokerFee !== "undefined" ? brokerFee : require("./경매수익률_계산.js").brokerFee;
+  var p = cxN(inp.price), t = AT("house", p, !!inp.over85), f = BF("house", p);
+  var acq = p * t.acq / 100, edu = p * t.edu / 100, rural = p * t.rural / 100;
+  var stamp = p > 0 ? cxStamp(p) : 0, reg = p > 0 ? CX_REG_FEE : 0;
+  var b = cxBond(inp.std, !!inp.metro), disc = cxN(inp.disc), bondCost = b.amount * disc / 100, legal = cxN(inp.legal);
+  var taxSum = acq + edu + rural, regSum = stamp + reg + bondCost + legal, extra = taxSum + f.amount + regSum;
+  return { rate: t, acq: acq, edu: edu, rural: rural, taxSum: taxSum, fee: f, stamp: stamp, reg: reg, bond: b, bondCost: bondCost, legal: legal,
+    regSum: regSum, extra: extra, total: p + extra, pct: p > 0 ? extra / p * 100 : null };
+}
+function cxRentFee(dep, rent) {
+  var d = cxN(dep), m = cxN(rent), mult = 100, base = d + m * 100;
+  if (m > 0 && base < 5000) { mult = 70; base = d + m * 70; }
+  var rate = 0.6, cap = 0;
+  if (base < 5000) { rate = 0.5; cap = 20; } else if (base < 10000) { rate = 0.4; cap = 30; }
+  else if (base < 60000) rate = 0.3; else if (base < 120000) rate = 0.4; else if (base < 150000) rate = 0.5;
+  var amt = base * rate / 100; if (cap && amt > cap) amt = cap;
+  return { base: base, mult: mult, rate: rate, cap: cap, amount: amt };
+}
+function cxRaise(dep, rent) { var d = cxN(dep), m = cxN(rent); return { dep: d * 1.05, rent: m * 1.05, depUp: d * 0.05, rentUp: m * 0.05 }; }
+function cxConvCap(base) { return Math.min(10, (base == null ? CX_BASE_RATE : Number(base)) + 2); }
+function cxConvert(depNow, rentNow, depNew, rate) {
+  var a = cxN(depNow), m = cxN(rentNow), b = cxN(depNew), r = cxN(rate), diff = a - b, dm = diff * r / 100 / 12, nr = m + dm;
+  return { diff: diff, dRent: dm, rent: nr < 0 ? 0 : nr, below: nr < 0, dir: diff > 0 ? "toRent" : diff < 0 ? "toDep" : "same" };
+}
+function cxLoan(amount, rate, years) {
+  var P = cxN(amount), n = Math.round(cxN(years) * 12), i = cxN(rate) / 100 / 12;
+  if (!(P > 0) || !(n > 0)) return null;
+  var pay = i > 0 ? P * i / (1 - Math.pow(1 + i, -n)) : P / n, pr = P / n;
+  return { n: n,
+    level: { pay: pay, interest: pay * n - P, total: pay * n },                                   // 원리금균등
+    prin: { first: pr + P * i, last: pr + pr * i, interest: P * i * (n + 1) / 2, total: P + P * i * (n + 1) / 2 }, // 원금균등
+    bullet: { pay: P * i, interest: P * i * n, total: P + P * i * n } };                            // 만기일시
+}
+function cxLoanSens(amount, rate, years) {
+  var out = []; [-0.5, -0.25, 0, 0.25, 0.5].forEach(function (d) { var r = cxN(rate) + d; if (r < 0 || !(cxN(rate) > 0)) return; var L = cxLoan(amount, r, years); if (L) out.push({ d: d, rate: r, pay: L.level.pay, interest: L.level.interest }); });
+  return out;
+}
+function cxBid(appraisal, cut, rounds) {
+  var a = cxN(appraisal), c = cxN(cut), out = [], min = a;
+  for (var k = 0; k <= (rounds == null ? 5 : rounds); k++) { out.push({ k: k, min: min, pct: a > 0 ? min / a * 100 : null, deposit: min * 0.1 }); min = min * (1 - c / 100); }
+  return out;
+}
+if (typeof module !== "undefined") module.exports = { cxStamp: cxStamp, cxBond: cxBond, cxBuy: cxBuy, cxRentFee: cxRentFee, cxRaise: cxRaise, cxConvCap: cxConvCap, cxConvert: cxConvert,
+  cxLoan: cxLoan, cxLoanSens: cxLoanSens, cxBid: cxBid, BASE_RATE: CX_BASE_RATE, BASE_RATE_DATE: CX_BASE_RATE_DATE, REG_FEE: CX_REG_FEE };</script>
+<script>var CX = (function () {
+  function $(id) { return document.getElementById(id); }
+  function num(id) { var e = $(id); if (!e) return 0; var v = parseFloat(String(e.value).replace(/,/g, "")); return isFinite(v) ? v : 0; }
+  function comma(n) { return Math.round(n).toLocaleString("ko-KR"); }
+  function won(m) {
+    var w = Math.round(m * 10000), neg = w < 0; w = Math.abs(w);
+    var e = Math.floor(w / 1e8), man = Math.floor(w % 1e8 / 1e4), r = w % 1e4, s = [];
+    if (e) s.push(comma(e) + "억"); if (man) s.push(comma(man) + "만");
+    var t = s.join(" ");
+    if (r || !s.length) t += (t ? " " : "") + comma(r) + "원"; else t += " 원";
+    return (neg ? "−" : "") + t;
+  }
+  function set(id, t) { var e = $(id); if (e) e.textContent = t; }
+  function rate(v, d) { return (Math.round(v * 1000) / 1000).toFixed(d == null ? 2 : d).replace(/\.?0+$/, "") + "%"; }
+  function money(ids) {
+    ids.forEach(function (id) { $(id).addEventListener("input", function () {
+      var raw = this.value.replace(/[^\d.]/g, ""), p = raw.split(".");
+      this.value = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",") + (p.length > 1 ? "." + p[1] : "");
+    }); });
+  }
+  function hints() { document.querySelectorAll("small[data-k]").forEach(function (s) { var v = num(s.dataset.k); s.textContent = v >= 10000 ? won(v) : ""; }); }
+  function radio(name) { var e = document.querySelector('input[name="' + name + '"]:checked'); return e ? e.value : ""; }
+  function wire(run, moneyIds) {
+    money(moneyIds); var f = $("f");
+    f.addEventListener("input", run); f.addEventListener("change", run);
+    var defaults = {}; Array.prototype.forEach.call(f.elements, function (e) { if (e.id) defaults[e.id] = e.type === "radio" || e.type === "checkbox" ? e.checked : e.value; });
+    $("reset").addEventListener("click", function () { f.reset(); run(); });
+    $("clear").addEventListener("click", function () { Array.prototype.forEach.call(f.elements, function (e) { if (e.tagName === "INPUT" && e.type !== "radio" && e.type !== "checkbox" && !e.hasAttribute("data-keep")) e.value = ""; if (e.tagName === "SELECT" && e.hasAttribute("data-preset")) e.selectedIndex = 0; }); run(); });
+    run();
+  }
+  function buy() {
+    var pre = $("preset");
+    if (pre) pre.addEventListener("change", function () {
+      var o = this.options[this.selectedIndex]; if (!o.value) return;
+      $("price").value = comma(Number(o.value));
+      document.querySelector('input[name="size"][value="' + (o.dataset.over === "1" ? "over" : "under") + '"]').checked = true;
+    });
+    $("price").addEventListener("input", function () { if (pre) pre.selectedIndex = 0; });
+    wire(function () {
+      hints();
+      var price = num("price"), r = cxBuy({ price: price, over85: radio("size") === "over", std: num("std"), metro: radio("region") === "metro", disc: num("disc"), legal: num("legal") }), has = price > 0;
+      $("total").textContent = has ? won(r.extra) : "–";
+      set("why", has ? "매매가의 " + rate(r.pct) + "입니다. 매매가까지 더한 총 필요 자금은 " + won(r.total) + "입니다." : "매매가를 넣으면 계산됩니다.");
+      set("oTax", has ? won(r.taxSum) : "–"); set("oFee", has ? won(r.fee.amount) : "–"); set("oReg", has ? won(r.regSum) : "–"); set("oAll", has ? won(r.total) : "–");
+      set("rAcq", has ? won(r.acq) : "–"); set("lAcq", has ? "취득세 " + rate(r.rate.acq) : "취득세");
+      set("rEdu", has ? won(r.edu) : "–"); set("lEdu", has ? "지방교육세 " + rate(r.rate.edu, 3) : "지방교육세");
+      set("rRural", has ? (r.rural ? won(r.rural) : "없음") : "–"); set("lRural", "농어촌특별세" + (has && r.rural ? " 0.2%" : ""));
+      set("rFee", has ? won(r.fee.amount) : "–"); set("lFee", has ? "중개보수 상한 " + rate(r.fee.rate) + (r.fee.cap ? " (한도 " + r.fee.cap + "만 원)" : "") : "중개보수 상한");
+      set("rStamp", has ? (r.stamp ? won(r.stamp) : "없음") : "–"); set("rRegFee", has ? won(r.reg) : "–");
+      var bondTxt = "공시가격을 넣으면 계산";
+      if (num("std") > 0) bondTxt = r.bond.amount ? (num("disc") > 0 ? won(r.bondCost) : "할인율을 넣으면 계산") : "매입 대상 아님";
+      set("rBond", has ? bondTxt : "–");
+      set("bondNote", num("std") > 0 && r.bond.amount ? "매입액 " + won(r.bond.amount) + " (공시가격의 " + r.bond.rate + "/1,000). 매입한 뒤 바로 팔 때 할인율만큼이 실제 부담입니다." : "");
+      set("rLegal", has ? (num("legal") > 0 ? won(r.legal) : "견적 금액을 넣으면 반영") : "–");
+      set("rSum", has ? won(r.extra) : "–");
+    }, ["price", "std", "legal"]);
+  }
+  function rent() {
+    wire(function () {
+      hints();
+      var dep = num("dep"), m = num("rent"), dn = num("depNew"), cr = num("conv"), has = dep > 0 || m > 0;
+      var cap = cxConvCap(), up = cxRaise(dep, m), fee = cxRentFee(dep, m), c = cxConvert(dep, m, dn, cr), hasC = has && $("depNew").value !== "" && cr > 0;
+      $("total").textContent = hasC ? won(c.rent) : "–";
+      var why = "지금 보증금·월세와 바꿀 보증금을 넣으면 계산됩니다.";
+      if (hasC) {
+        if (c.dir === "toRent") why = "보증금을 " + won(c.diff) + " 내리면 월세는 " + won(c.dRent) + "까지 더 받을 수 있습니다(전환율 " + rate(cr) + ").";
+        else if (c.dir === "toDep") why = c.below ? "올리는 보증금이 지금 월세 전부를 보증금으로 바꾼 금액보다 큽니다. 월세는 0원으로 보았습니다." : "보증금을 " + won(-c.diff) + " 올리면 월세는 " + won(-c.dRent) + " 줄어듭니다(전환율 " + rate(cr) + " 적용 시, 협의 사항).";
+        else why = "보증금이 그대로라 월세도 그대로입니다.";
+      }
+      set("why", why);
+      var warn = $("capWarn"); warn.hidden = !(hasC && c.dir === "toRent" && cr > cap + 1e-9);
+      set("oDepCap", has && dep > 0 ? won(up.dep) : "–"); set("oRentCap", has && m > 0 ? won(up.rent) : "–");
+      set("oFee", has ? won(fee.amount) : "–"); set("oBase", has ? won(fee.base) : "–");
+      set("rDepNow", dep > 0 ? won(dep) : "–"); set("rDepUp", dep > 0 ? "+" + won(up.depUp) : "–"); set("rDepCap", dep > 0 ? won(up.dep) : "–");
+      set("rRentNow", m > 0 ? won(m) : "–"); set("rRentUp", m > 0 ? "+" + won(up.rentUp) : "–"); set("rRentCap", m > 0 ? won(up.rent) : "–");
+      set("rBase", has ? won(fee.base) + (m > 0 ? " (보증금 + 월세 × " + fee.mult + ")" : "") : "–");
+      set("rRate", has ? rate(fee.rate) + (fee.cap ? " · 한도 " + fee.cap + "만 원" : "") : "–");
+      set("rFee", has ? won(fee.amount) : "–");
+    }, ["dep", "rent", "depNew"]);
+  }
+  function loan() {
+    wire(function () {
+      hints();
+      var a = num("amount"), r = num("rate"), y = num("years"), L = cxLoan(a, r, y), has = !!L;
+      $("total").textContent = has ? won(L.level.pay) : "–";
+      set("why", has ? won(a) + "을 연 " + rate(r) + "로 " + y + "년(" + L.n + "개월) 동안 매달 같은 금액으로 갚는 경우입니다." : "대출금·금리·기간을 넣으면 계산됩니다.");
+      set("oInt", has ? won(L.level.interest) : "–"); set("oAll", has ? won(L.level.total) : "–");
+      set("oPrin", has ? won(L.prin.first) : "–"); set("oBul", has ? won(L.bullet.pay) : "–");
+      set("m1", has ? won(L.level.pay) : "–"); set("i1", has ? won(L.level.interest) : "–");
+      set("m2", has ? won(L.prin.first) + " → " + won(L.prin.last) : "–"); set("i2", has ? won(L.prin.interest) : "–");
+      set("m3", has ? won(L.bullet.pay) : "–"); set("i3", has ? won(L.bullet.interest) : "–");
+      var S = has ? cxLoanSens(a, r, y) : []; $("sensCard").hidden = !S.length;
+      $("sens").innerHTML = S.map(function (s) { return "<tr" + (s.d === 0 ? ' class="now"' : "") + "><td>" + s.rate.toFixed(2) + "%" + (s.d === 0 ? " (입력)" : "") + "</td><td>" + won(s.pay) + "</td><td>" + won(s.interest) + "</td></tr>"; }).join("");
+    }, ["amount"]);
+  }
+  function bid() {
+    wire(function () {
+      hints();
+      var ap = num("appr"), cut = Number(radio("cut")), k = Number($("fail").value), my = num("mybid"), T = cxBid(ap, cut, 5), has = ap > 0, row = T[k];
+      $("total").textContent = has ? won(row.deposit) : "–";
+      set("why", has ? (k ? k + "회 유찰된 뒤" : "첫 매각기일(신건)") + "의 최저매각가격 " + won(row.min) + "의 10%입니다. 입찰가를 얼마로 쓰든 보증금은 최저매각가격 기준입니다." : "감정가를 넣으면 계산됩니다.");
+      set("oMin", has ? won(row.min) : "–"); set("oPct", has ? rate(row.pct, 1) : "–");
+      var ok = has && my > 0;
+      set("oRest", ok ? (my >= row.min ? won(my - row.deposit) : "최저가 미만") : "–");
+      set("oGap", ok ? (my >= row.min ? rate(my / ap * 100, 1) : "–") : "–");
+      var w = $("bidWarn"); w.hidden = !(ok && my < row.min);
+      $("rounds").innerHTML = has ? T.map(function (t) { return "<tr" + (t.k === k ? ' class="now"' : "") + "><td>" + (t.k ? t.k + "회 유찰" : "신건") + "</td><td>" + won(t.min) + "</td><td>" + rate(t.pct, 1) + "</td><td>" + won(t.deposit) + "</td></tr>"; }).join("") : "";
+      var go = $("toYield"); if (go) go.hidden = !has;
+    }, ["appr", "mybid"]);
+  }
+  function move(LUNAR) {
+    var WD = ["일", "월", "화", "수", "목", "금", "토"];
+    function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var inp = $("day"); if (!inp.value) { var d0 = new Date(today.getTime()); d0.setDate(d0.getDate() + 60); inp.value = iso(d0); }
+    function run() {
+      var v = inp.value, ok = /^\d{4}-\d{2}-\d{2}$/.test(v);
+      if (!ok) { $("total").textContent = "–"; set("why", "날짜를 고르면 계산됩니다."); ["oWd", "oLunar", "oSon", "oWeeks"].forEach(function (i) { set(i, "–"); }); return; }
+      var p = v.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]), diff = Math.round((d - today) / 864e5), lu = LUNAR[v];
+      $("total").textContent = diff === 0 ? "오늘" : diff > 0 ? "D−" + diff : "D+" + (-diff);
+      set("why", (+p[0]) + "년 " + (+p[1]) + "월 " + (+p[2]) + "일(" + WD[d.getDay()] + ")은 오늘부터 " + (diff === 0 ? "0일" : Math.abs(diff) + "일 " + (diff > 0 ? "뒤" : "전")) + "입니다.");
+      set("oWd", WD[d.getDay()] + "요일" + (d.getDay() === 0 || d.getDay() === 6 ? " (주말)" : ""));
+      set("oLunar", lu ? "음력 " + lu.replace(".", "월 ") + "일" : "표 범위 밖");
+      set("oSon", lu ? (/[90]$/.test(lu) ? "손 없는 날" : "해당 없음") : "표 범위 밖");
+      set("oWeeks", diff > 0 ? Math.floor(diff / 7) + "주 " + (diff % 7) + "일" : "–");
+      document.querySelectorAll(".cx-days .on").forEach(function (b) { b.classList.remove("on"); });
+      var hit = document.querySelector('.cx-days [data-d="' + v + '"]'); if (hit) hit.classList.add("on");
+    }
+    inp.addEventListener("input", run); inp.addEventListener("change", run);
+    document.querySelectorAll(".cx-days [data-d]").forEach(function (b) { b.addEventListener("click", function () { inp.value = this.dataset.d; run(); window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }); });
+    $("reset").addEventListener("click", function () { var d1 = new Date(today.getTime()); d1.setDate(d1.getDate() + 60); inp.value = iso(d1); run(); });
+    run();
+  }
+  function top() { var h = document.querySelector(".head"); document.documentElement.style.setProperty("--cx-top", (h ? Math.max(0, Math.round(h.getBoundingClientRect().bottom)) : 0) + "px"); }
+  top(); window.addEventListener("resize", top); window.addEventListener("scroll", top, { passive: true });
+  return { buy: buy, rent: rent, loan: loan, bid: bid, move: move };
+})();
+CX.loan();</script>
+<section class="contact" id="contact" aria-labelledby="contactH"><div class="wrap">
+  <h2 class="t" id="contactH">편한 방법으로 물어보세요</h2>
+  <p class="lead">사무소는 화~토 오전 9시 ~ 저녁 8시에 엽니다. 일요일·월요일 정기 휴무입니다.<br>운영시간이 아니어도 전화(<a href="tel:01093477522" style="color:inherit;text-decoration:underline">010-9347-7522</a>)나 메일(<a href="mailto:ymh_realty@naver.com" style="color:inherit;text-decoration:underline">ymh_realty@naver.com</a>)은 언제든 주셔도 됩니다. 못 받으면 확인하는 대로 연락드립니다.</p>
+  <div class="ways">
+    <div class="way"><h3>전화</h3><p>가장 빠릅니다. 통화가 안 되면 문자를 남겨 주세요.</p>
+      <a class="btn fill" href="tel:0312636400">사무실 031-263-6400</a>
+      <a class="btn" href="tel:01093477522">휴대폰 010-9347-7522</a></div>
+    <div class="way"><h3>카카오톡 1:1 상담</h3><p>아파트, 경매, 시행부지 검토 무엇이든 글로 남겨 두시면 확인하고 답합니다.</p>
+      <a class="btn kakao" href="https://open.kakao.com/o/sWfFJIci" target="_blank" rel="noopener">카카오톡으로 물어보기</a></div>
+    <div class="way"><h3>수지구 부동산 정보방</h3><p>아침 부동산 뉴스, 새 실거래, 주간 매물 변동을 올리는 카카오톡 오픈채팅방입니다.</p>
+      <a class="btn kakao" href="https://open.kakao.com/o/gV561umi" target="_blank" rel="noopener">오픈채팅방 들어가기</a><span class="code">입장코드 <b>6400</b></span></div>
+    <div class="way"><h3>상담 신청</h3><p>어떤 상담인지 고르면 맞는 접수 방법으로 갑니다.</p>
+      <div class="chips" data-chips>
+        <button type="button" aria-pressed="true" data-href="contact.html?f=buy#apply" data-label="매수·임차 조건 작성">집을 구해요</button>
+        <button type="button" aria-pressed="false" data-href="contact.html?f=sell#apply" data-label="매물 내놓기 양식 쓰기">집을 내놓아요</button>
+        <button type="button" aria-pressed="false" data-href="https://open.kakao.com/o/sWfFJIci" data-label="카카오톡으로 사건번호 보내기">경매</button>
+        <button type="button" aria-pressed="false" data-href="https://open.kakao.com/o/sWfFJIci" data-label="카카오톡으로 지번 보내기">시행부지 검토</button>
+        <button type="button" aria-pressed="false" data-href="land-request.html" data-label="사업부지 요청서 쓰기">시행부지 찾기</button>
+      </div>
+      <a class="btn fill" id="formGo" href="contact.html?f=buy#apply">매수·임차 조건 작성</a></div>
+  </div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><strong>황금1번지공인중개사사무소</strong>
+      대표 김영민 · 개업공인중개사 · <span class="nb">등록번호 41465-2026-00009</span><br>경기도 용인시 수지구 진산로 96, 진산마을 삼성5차 상가1동 107호<br>
+      전화 <a href="tel:0312636400">031-263-6400</a> · <a href="tel:01093477522">010-9347-7522</a><br>화~토 오전 9시 ~ 저녁 8시 · 일요일·월요일 정기 휴무<br>사업자등록번호 680-03-04064</div>
+    <div><h4>메뉴</h4><ul><li><a href="market.html">수지구 시장</a></li><li><a href="apartment.html">아파트 중개</a></li><li><a href="auction.html">경매</a></li><li><a href="land-career.html">시행부지</a></li><li><a href="library.html">자료실</a></li><li><a href="about.html">사무소 소개</a></li></ul></div>
+    <div><h4>정보 채널</h4><ul><li><a href="https://blog.naver.com/ymh_realty" target="_blank" rel="noopener">네이버 블로그</a></li><li><a href="https://www.youtube.com/@%EC%98%81%EB%AF%BC%ED%95%9C%EB%B6%80%EB%8F%99%EC%82%B0TV-ym" target="_blank" rel="noopener">유튜브 영민한부동산TV</a></li><li><a href="https://www.threads.com/@ymh_realty" target="_blank" rel="noopener">스레드</a></li><li><a href="https://m.place.naver.com/place/20978343/home" target="_blank" rel="noopener">네이버 플레이스</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 황금1번지공인중개사사무소 · 이 홈페이지의 통계는 각 기관이 공개한 자료를 옮긴 것이며 투자 권유가 아닙니다.</span><span>자료 갱신 2026.12.30 · <a href="contact.html">상담 안내</a> · <a href="privacy.html">개인정보처리방침</a></span></div>
+</div></footer>
+<div class="float"><a class="k" href="https://open.kakao.com/o/sWfFJIci" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.1-9-7.1z"/></svg><b>1:1 카카오톡 상담</b></a><a class="r" href="https://open.kakao.com/o/gV561umi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3.5c-5 0-9 3.1-9 7 0 2.5 1.7 4.7 4.2 5.9l-.9 3.4c-.1.3.3.6.6.4l4-2.7c.4 0 .7.1 1.1.1 5 0 9-3.1 9-7s-4-7.1-9-7.1z"/></svg><span><b>수지구 부동산 정보방</b><small>오픈채팅방 · 입장코드 6400</small></span></a><a class="p" href="tel:0312636400"><small>사무실</small><b>031-263-6400</b></a><a class="p" href="tel:01093477522"><small>휴대폰</small><b>010-9347-7522</b></a></div>
+<nav class="bar" aria-label="빠른 문의"><a href="tel:0312636400">전화</a><a class="k" href="https://open.kakao.com/o/sWfFJIci" target="_blank" rel="noopener">1:1 카톡</a><a class="k" href="https://open.kakao.com/o/gV561umi" target="_blank" rel="noopener">정보방</a><a href="#contact">상담 신청</a></nav>
+<script>window.SITE_CFG={"ga":"","naver":"8ef4915b9709a8"};</script>
+<script src="site.js" defer></script>
+</body>
+</html>

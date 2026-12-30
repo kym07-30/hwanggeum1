@@ -1108,3 +1108,47 @@ body:has(.yc) .float{display:none}
 .yc-in input{font-weight:600}
 .yc-in input::placeholder{color:#CBD1CC;opacity:1;font-weight:400}
 .yc-step h2 i{white-space:nowrap}
+
+/* 26.12.30 아파트 계약 계산기 묶음(계산기.js). 틀은 위 .yc 묶음을 그대로 쓰고 여기는 더한 것만 */
+.cx-wide{grid-column:1/-1}
+.cx-sel{display:block;width:100%;min-width:0;border:1px solid var(--line);border-radius:2px;background:#fff;font:inherit;color:var(--ink);padding:11px 12px;min-height:46px}
+.cx-sel:focus{outline:0;border-color:var(--navy-2);box-shadow:0 0 0 3px var(--lime-s)}
+.yc-in input.cx-date{text-align:left;min-height:46px}
+.yc-step h2{flex-wrap:wrap}
+.cx-ex{margin:0 2px 18px;font-size:13.5px;color:var(--sub)}
+.cx-note{margin:10px 0 0;font-size:13.5px;color:var(--sub)}.cx-note:empty{display:none}
+.yc-note[hidden],.cx-go[hidden]{display:none}
+.cx-go{margin-top:16px}.cx-go .btn{flex:1}
+.yc .yc-card thead th:first-child{text-align:left}
+.cx-h{margin:0 0 6px;padding:0;border:0;font-size:20px;color:var(--navy)}
+.cx-more,.cx-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 28px}
+.cx-more a,.cx-tools a{display:block;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.cx-more a b,.cx-tools a b{display:block;font-size:16px;color:var(--navy)}
+.cx-more a span,.cx-tools a span{display:block;font-size:14px;color:var(--sub);margin-top:2px}
+.cx-more a:hover b,.cx-tools a:hover b,.cx-more a:focus-visible b,.cx-tools a:focus-visible b{text-decoration:underline}
+.cx-tools{margin:0 0 12px;border-top:1px solid var(--line)}
+.cx-days{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px 26px;margin-bottom:14px}
+.cx-days h3{margin:0 0 6px;font-size:15px;color:var(--navy)}
+.cx-days p{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.cx-days button{border:1px solid var(--line);background:#fff;font:inherit;font-size:14.5px;font-variant-numeric:tabular-nums;padding:7px 9px;border-radius:2px;cursor:pointer;color:var(--ink);min-height:40px}
+.cx-days button small{margin-left:4px;font-size:12.5px;color:var(--sub)}
+.cx-days button.we{border-color:var(--navy);border-width:2px;padding:6px 8px}
+.cx-days button:hover{background:var(--lime-s)}
+.cx-days button.on{background:var(--navy);border-color:var(--navy);color:#fff}.cx-days button.on small{color:#D5DED8}
+@media (max-width:520px){.cx-more,.cx-tools{grid-template-columns:1fr}.cx-days{grid-template-columns:1fr}}
+@media print{.cx-ex,.cx-go,.cx-more,.cx-h{display:none}}
+/* 좁은 화면: 결과 머리(큰 숫자)를 맨 위에 붙여 두고 입력 → 나머지 결과 순서로 다시 짠다 */
+.cx-sub .yc-tri{margin-top:18px}
+@media (max-width:900px){
+.cx .yc-grid{display:flex;flex-direction:column;gap:0}
+.cx .yc-side,.cx .yc-res{display:contents}
+.cx .cx-top{order:-1;position:sticky;top:var(--cx-top,0px);z-index:20;background:var(--navy);color:#fff;padding:12px 16px 12px;margin:0 0 16px;border-radius:2px;box-shadow:0 6px 14px rgba(16,38,33,.18)}
+.cx .cx-top h2{margin:0;padding:0;border:0;font-size:13.5px;line-height:1.4;font-weight:600;color:var(--lime);letter-spacing:0}
+.cx .cx-top .yc-big.yc-bigw{font-size:28px}
+.cx .cx-top .yc-why{margin:2px 0 0;font-size:13px;line-height:1.45;color:#D5DED8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cx form{order:0}
+.cx .cx-sub{order:1;align-self:stretch;box-sizing:border-box;width:100%;background:var(--navy);color:#fff;border-radius:2px;padding:4px 16px 18px}
+.cx .cx-sub .yc-tri{margin-top:14px}
+.cx .yc-card,.cx .yc-acts,.cx .cx-go{order:2}
+}
+@media print{.cx .cx-top{position:static}}
