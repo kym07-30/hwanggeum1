@@ -132,7 +132,8 @@
   }
 
   // ── 사업부지 매각·매입 요청서: 적은 내용을 글로 만든다. 저장·전송은 하지 않는다. ?f=sell 이면 매각 요청부터 보인다
-  var rqs = [].slice.call(document.querySelectorAll("form.rq"));
+  // form.rq[data-f]: 아파트 쪽 계약 조건 정리 양식(#ctform)도 모양을 맞추려고 rq 클래스를 쓰므로, 요청서 두 양식만 고른다(26.12.30)
+  var rqs = [].slice.call(document.querySelectorAll("form.rq[data-f]"));
   if (rqs.length) {
     var out = document.getElementById("rqout"), txt = document.getElementById("rqtext"), msg = document.getElementById("rqmsg"), sms = document.getElementById("rqsms"), mail = document.getElementById("rqmail");
     var rqpick = [].slice.call(document.querySelectorAll("[data-rq]"));
