@@ -60,6 +60,7 @@ function cxRentFee(dep, rent) {
   return { base: base, mult: mult, rate: rate, cap: cap, amount: amt };
 }
 function cxRaise(dep, rent) { var d = cxN(dep), m = cxN(rent); return { dep: d * 1.05, rent: m * 1.05, depUp: d * 0.05, rentUp: m * 0.05 }; }
+function cxRaiseKeep(dep, rent, rate) { var d = cxN(dep), m = cxN(rent), r = rate == null ? cxConvCap() : cxN(rate), add = d * 0.05 * r / 100 / 12; return { only: m * 1.05, onlyUp: m * 0.05, conv: m * 1.05 + add, convUp: m * 0.05 + add, depUp: d * 0.05, rate: r }; }
 function cxConvCap(base) { return Math.min(10, (base == null ? CX_BASE_RATE : Number(base)) + 2); }
 function cxConvert(depNow, rentNow, depNew, rate) {
   var a = cxN(depNow), m = cxN(rentNow), b = cxN(depNew), r = cxN(rate), diff = a - b, dm = diff * r / 100 / 12, nr = m + dm;
@@ -83,7 +84,7 @@ function cxBid(appraisal, cut, rounds) {
   for (var k = 0; k <= (rounds == null ? 5 : rounds); k++) { out.push({ k: k, min: min, pct: a > 0 ? min / a * 100 : null, deposit: min * 0.1 }); min = min * (1 - c / 100); }
   return out;
 }
-if (typeof module !== "undefined") module.exports = { cxStamp: cxStamp, cxBond: cxBond, cxBuy: cxBuy, cxRentFee: cxRentFee, cxRaise: cxRaise, cxConvCap: cxConvCap, cxConvert: cxConvert,
+if (typeof module !== "undefined") module.exports = { cxStamp: cxStamp, cxBond: cxBond, cxBuy: cxBuy, cxRentFee: cxRentFee, cxRaise: cxRaise, cxRaiseKeep: cxRaiseKeep, cxConvCap: cxConvCap, cxConvert: cxConvert,
   cxLoan: cxLoan, cxLoanSens: cxLoanSens, cxBid: cxBid, BASE_RATE: CX_BASE_RATE, BASE_RATE_DATE: CX_BASE_RATE_DATE, REG_FEE: CX_REG_FEE };</script>
 <script>var CX = (function () {
   function $(id) { return document.getElementById(id); }
@@ -160,6 +161,8 @@ if (typeof module !== "undefined") module.exports = { cxStamp: cxStamp, cxBond: 
       set("oFee", has ? won(fee.amount) : "–"); set("oBase", has ? won(fee.base) : "–");
       set("rDepNow", dep > 0 ? won(dep) : "–"); set("rDepUp", dep > 0 ? "+" + won(up.depUp) : "–"); set("rDepCap", dep > 0 ? won(up.dep) : "–");
       set("rRentNow", m > 0 ? won(m) : "–"); set("rRentUp", m > 0 ? "+" + won(up.rentUp) : "–"); set("rRentCap", m > 0 ? won(up.rent) : "–");
+      var kp = cxRaiseKeep(dep, m, cap), kc = $("keepCard"); if (kc) kc.hidden = !(dep > 0 && m > 0);
+      set("kDep", dep > 0 ? won(dep) : "–"); set("kOnly", won(kp.only)); set("kOnlyUp", "+" + won(kp.onlyUp)); set("kConv", won(kp.conv)); set("kConvUp", "+" + won(kp.convUp)); set("kDepUp", won(kp.depUp));
       set("rBase", has ? won(fee.base) + (m > 0 ? " (보증금 + 월세 × " + fee.mult + ")" : "") : "–");
       set("rRate", has ? rate(fee.rate) + (fee.cap ? " · 한도 " + fee.cap + "만 원" : "") : "–");
       set("rFee", has ? won(fee.amount) : "–");
