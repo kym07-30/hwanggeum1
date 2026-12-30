@@ -1152,3 +1152,7 @@ body:has(.yc) .float{display:none}
 .cx .yc-card,.cx .yc-acts,.cx .cx-go{order:2}
 }
 @media print{.cx .cx-top{position:static}}
+
+/* 상단 메뉴 7개(계산기 추가, 26.12.30): 좁은 휴대폰에서는 「사무소 소개」를 「소개」로 줄여 항목 사이를 벌린다 */
+@media (max-width:430px){.nav-x{display:none}}
+.cx-hub{margin-bottom:34px}
