@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>황금1번지공인중개사사무소</title>
+<style>
+#lk{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;max-width:420px;margin:18vh auto 0;padding:0 20px;text-align:center;color:#1f2a3a}
+#lk img{width:72px;height:auto}#lk p{font-size:15px;line-height:1.6;margin:14px 0}#lk form{display:flex;gap:6px;margin-top:10px}
+#lk input{flex:1;min-width:0;padding:9px 10px;border:1px solid #b9c0cb;border-radius:8px;font-size:15px}#lk button{padding:9px 14px;border:0;border-radius:8px;background:#1f2a3a;color:#fff;font-size:15px;cursor:pointer}
+#lk small{color:#667}
+</style>
+</head>
+<body>
+<div id="lk">
+  <img src="img/logo.png" alt="">
+  <p id="lkMsg">여는 중…</p>
+  <form id="lkForm" hidden><input id="lkIn" type="password" autocomplete="off" aria-label="암호"><button>열기</button></form>
+</div>
+<script src="lib/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var BAD = '주소가 올바르지 않습니다 — 황금1번지공인중개사사무소 031-263-6400', SK = 'lc_k';
+  var msg = document.getElementById('lkMsg'), form = document.getElementById('lkForm'), inp = document.getElementById('lkIn');
+  function norm(p) { return String(p || '').trim().toLowerCase().replace(/[\s-]/g, ''); }
+  function fromHash() { var h; try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { h = (location.hash || '').slice(1); } var a = h.split(','); for (var i = 0; i < a.length; i++) if (a[i].indexOf('k=') === 0) return a[i].slice(2); return ''; }
+  function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  function lock() { msg.textContent = BAD; form.hidden = false; }
+  var packP = null;
+  function open(pass) {
+    pass = norm(pass); if (!pass || !window.crypto || !crypto.subtle) return Promise.reject(new Error('x'));
+    packP = packP || fetch('app.enc', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); });
+    return packP.then(function (j) {
+      return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']).then(function (km) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(j.s), iterations: j.n, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      }).then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.i) }, key, b64(j.c)); });
+    }).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
+  }
+  function start(P, pass, viaHash) {
+    try { sessionStorage.setItem(SK, pass); } catch (e) {}
+    if (viaHash) window.__PUB_HK = 'k=' + pass + ',';
+    var files = P.files || {}, of = window.fetch;
+    window.fetch = function (u) { // 묶음 안 자료는 풀린 것에서 꺼내 준다
+      var p = String(u).split('?')[0]; try { p = decodeURI(p); } catch (e) {}
+      if (Object.prototype.hasOwnProperty.call(files, p)) return Promise.resolve(new Response(files[p], { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+      return of.apply(this, arguments);
+    };
+    document.title = P.title || document.title;
+    var st = document.createElement('style'); st.textContent = P.css; document.head.appendChild(st);
+    document.body.className = P.bodyClass || ''; document.body.innerHTML = P.body;
+    P.scripts.forEach(function (s) { var e = document.createElement('script'); e.textContent = s.code + '\n//# sourceURL=' + s.name; document.body.appendChild(e); });
+  }
+  function tryOpen(pass, viaHash) {
+    msg.textContent = '여는 중…'; form.hidden = true;
+    return open(pass).then(function (P) { start(P, norm(pass), viaHash); }, function () { try { sessionStorage.removeItem(SK); } catch (e) {} lock(); });
+  }
+  form.addEventListener('submit', function (e) { e.preventDefault(); var v = inp.value; inp.value = ''; tryOpen(v, false); });
+  var hk = fromHash(), sk = ''; try { sk = sessionStorage.getItem(SK) || ''; } catch (e) {}
+  if (hk) tryOpen(hk, true); else if (sk) tryOpen(sk, false); else lock();
+})();
+</script>
+</body>
+</html>
