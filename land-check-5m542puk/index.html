@@ -29,14 +29,14 @@
   function fromHash() { var h; try { h = decodeURIComponent((location.hash || '').slice(1)); } catch (e) { h = (location.hash || '').slice(1); } var a = h.split(','); for (var i = 0; i < a.length; i++) if (a[i].indexOf('k=') === 0) return a[i].slice(2); return ''; }
   function b64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
   function lock() { msg.textContent = BAD; form.hidden = false; }
-  var packP = null;
+  var packP = null, KEY = null;
   function open(pass) {
     pass = norm(pass); if (!pass || !window.crypto || !crypto.subtle) return Promise.reject(new Error('x'));
     packP = packP || fetch('app.enc', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('x'); return r.json(); });
     return packP.then(function (j) {
       return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']).then(function (km) {
         return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(j.s), iterations: j.n, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-      }).then(function (key) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.i) }, key, b64(j.c)); });
+      }).then(function (key) { KEY = key; return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(j.i) }, key, b64(j.c)); });
     }).then(function (buf) { return JSON.parse(new TextDecoder().decode(buf)); });
   }
   function start(P, pass, viaHash) {
@@ -46,6 +46,10 @@
     window.fetch = function (u) { // 묶음 안 자료는 풀린 것에서 꺼내 준다
       var p = String(u).split('?')[0]; try { p = decodeURI(p); } catch (e) {}
       if (Object.prototype.hasOwnProperty.call(files, p)) return Promise.resolve(new Response(files[p], { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } }));
+      var m = /^seoul\/t_(\d+_\d+)\.json$/.exec(p); // 서울 규제 도형 타일: 잠긴 것을 받아 풀어 준다
+      if (m) return of('sz/' + m[1] + '.bin').then(function (r) { if (!r.ok || !KEY || !window.DecompressionStream) return new Response('null', { status: 404 }); return r.arrayBuffer().then(function (ab) {
+        return crypto.subtle.decrypt({ name: 'AES-GCM', iv: new Uint8Array(ab, 0, 12) }, KEY, new Uint8Array(ab, 12)); }).then(function (gz) {
+        return new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip')), { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } }); }); }).catch(function () { return new Response('null', { status: 404 }); });
       return of.apply(this, arguments);
     };
     document.title = P.title || document.title;
